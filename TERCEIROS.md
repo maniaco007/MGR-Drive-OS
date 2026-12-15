@@ -8,7 +8,9 @@ MGR Drive OS builds on other people's work. Thank you all.
 | Componente / Component | Autor / Author | Uso / Use |
 |---|---|---|
 | Menu do Mega EverDrive Pro v26.1206 (`megaos.dat`) | Krikzz (I. Golubovskiy), krikzz.com | Base do menu: o MGR Drive OS é esse menu com a nossa rotina e a tradução / Menu base: MGR Drive OS is this menu plus our routine and translation |
-| megatheme | Krikzz | Monta os temas `.bgr` no Criador de temas / Builds `.bgr` themes in the Theme creator |
+| Pasta `MEGA` do firmware v26.1206 (sistema, mapeadores, aplicativos) / `MEGA` folder of firmware v26.1206 (system, mappers, apps) | Krikzz (I. Golubovskiy), krikzz.com | Gravada num cartão que não tem o sistema; os arquivos são os do pacote oficial, sem mudança / Written to a card that lacks the system; the files are the ones in the official package, unchanged |
+| megatheme, com os temas e as fontes de exemplo / with its sample themes and fonts | Krikzz | Monta os temas `.bgr` no Criador de temas; os temas e as fontes de exemplo vêm no programa / Builds `.bgr` themes in the Theme creator; the sample themes and fonts ship with the program |
+| Pacote de temas `MegaEDpro_Themes_ArcadeTV_20201104` (53 temas `.bgr`) / Theme pack (53 `.bgr` themes) | ArcadeTV | Temas prontos da página Temas / Ready-made themes on the Themes page |
 | chdman | MAMEdev, licença BSD-3-Clause / GPL-2.0+ (mamedev.org) | Converte CHD para bin + cue / Converts CHD to bin + cue |
 | Python, Tkinter, Pillow | Python Software Foundation; Jeffrey A. Clark e colaboradores (licença HPND) | Linguagem e bibliotecas do Gerenciador / Manager language and libraries |
 | PyInstaller | PyInstaller Development Team (GPL com exceção para o programa empacotado) | Empacota o `.exe` / Packages the `.exe` |

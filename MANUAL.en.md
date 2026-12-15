@@ -6,7 +6,8 @@ This manual has two parts: the **Manager** (the computer program, sections 2 to 
 
 ## 1. Before you start
 
-- MGR Drive OS is the official **Mega EverDrive Pro** menu, modified. It was built on firmware **v26.1206**. Update the cartridge to that version from the Krikzz website before installing.
+- MGR Drive OS is the official **Mega EverDrive Pro** menu, modified. It was built on firmware **v26.1206** and tested on a cartridge running that version: if yours is older, update it from the Krikzz website before installing.
+- **New or empty card**: there is nothing to download. The Manager ships the `MEGA` folder files of the official v26.1206 firmware and creates the whole folder when it writes (section 8).
 - Everything lives on the **SD card**: the menu is the file `MEGA/megaos.dat` and the extra data sits in the `MEGA/mgr` folder. Nothing is written to the cartridge's memory.
 - The card must be **FAT32**.
 - **Make a copy of the card** before the first write. The Manager also keeps a backup of every file it replaces (section 8).
@@ -27,9 +28,23 @@ In the top menu:
 
 ![System page before choosing the card](imagens/app-en/01-sistema-antes-en.png)
 
+The other looks in the **Theme** menu (the other screens in this manual use Night):
+
+![Light theme](imagens/app-en/14-tema-claro-en.png)
+
+![Mega Drive theme](imagens/app-en/14-tema-mega-en.png)
+
+![CRT screen theme](imagens/app-en/14-tema-tela-en.png)
+
+**Help > About** shows the program's version and where each part comes from.
+
+![About window](imagens/app-en/20-sobre-en.png)
+
 ## 3. System page
 
 ![System page with the card read](imagens/app-en/03-sistema-en.png)
+
+On this screen and on others in this manual the "card" is a folder on the computer, built from scratch by the program for the rehearsal; with a real card the first line of the report shows the format and the free space.
 
 ### SD card
 
@@ -43,7 +58,8 @@ Pick the card's drive letter in the list (or **Browse…** to point at a rehears
 
 ### MGR Drive OS on the card
 
-- **Install or update the menu**: when ticked, writing puts this program's `MEGA/megaos.dat` and `MEGA/mgr` folder on the card. Unticked, the program only handles covers, info cards, cheats and themes.
+- **Install or update the system and the menu**: when ticked, writing puts on the card the `MEGA` folder of the official v26.1206 firmware (only the files that are missing or different; whatever is replaced goes to the backup), the MGR Drive OS `MEGA/megaos.dat` and the `MEGA/mgr` folder. Unticked, the program only handles covers, info cards, cheats and themes.
+- **Card without the `MEGA` folder**: the report says so and the system goes in on the write anyway, with the four themes of the official package. You do not need to download the Krikzz package.
 - **Language of the menu and info cards**: Portuguese or English. This is the language the card leaves the write with; you can switch later on the console itself (Options > Language).
 
 ### Cover database
@@ -64,9 +80,25 @@ Each page lists that console's games on the card, with name, region, size, wheth
 At the top:
 
 - **Read the card**: reads the card's games again.
-- **Add games…**: pick ROMs on the computer; they enter the list marked "to copy" and go to the console's folder when you write.
+- **Add games…**: pick ROMs on the computer; they enter the list in green, with an arrow in the folder column, and go to the card when you write.
+- **Add folder…**: pick a folder on the computer. The program reads the folder and its subfolders and adds every game of that console to the list. Compressed files (`.zip`, `.7z`, `.rar`) are left out: the program does not unpack.
 - **Fetch cheats**: looks for cheats for the games on the page that have none yet (section 6).
 - **Search:** and the filter (All, No box, No cart, No cheats, To copy, With a problem) narrow the list.
+
+### Name and folder of the games added through the program
+
+The **Games added through the program** row sits on each page and applies to that console only. You can, for example, use a flat list on the 32X and region folders on the NES.
+
+- **Folders as in the source**: with **Add folder…**, the computer's subfolders are repeated inside the console's folder (`Mega Drive/USA/…`, `Mega Drive/Japan/…`). The part of the path that is the same for every game is left out: if you pick the top folder of a downloaded collection, its wrapper folder (`Collection Name (2021)`) does not go to the card.
+- **Flat list**: every game straight in the console's folder.
+- **One folder per region**: `USA`, `Europe`, `Japan`, `Brazil` or `Other`, from the region in the file name.
+- **Clean the names**: removes what is in parentheses and brackets (region, revision, languages) and moves the article to the front. `Addams Family, The (USA).md` becomes `The Addams Family.md`. If two games would end up with the same name, the one from the preferred region (System page) gets the clean name and the other keeps its tags.
+
+![Computer folder in the list, as in the source](imagens/app-en/15-md-pasta-en.png)
+
+![The same folder with clean names and one folder per region](imagens/app-en/16-md-regiao-en.png)
+
+Changing an option immediately redoes the name and folder of the games still in the queue. Games **already on the card are never moved or renamed**, because saves and favourites depend on the name. The cover, info card and cheats of a queued game are looked up by the file's original name.
 
 ### The right panel: cover and info card
 
@@ -97,6 +129,14 @@ The info card already on the card is kept when the language does not change. New
 
 ![NES page](imagens/app-en/08-nes-box-en.png)
 
+The same pages in the Cart style:
+
+![Master System page, Cart style](imagens/app-en/05-sms-cart-en.png)
+
+![32X page, Cart style](imagens/app-en/06-32x-cart-en.png)
+
+![NES page, Cart style](imagens/app-en/08-nes-cart-en.png)
+
 They work like the Mega Drive page. Master System and NES have no cheats (the cartridge does not apply them).
 
 ## 5. Sega CD page
@@ -106,23 +146,35 @@ The Mega EverDrive Pro only opens a CD game with the BIOS of its region in `MEGA
 ![Sega CD page asking for the BIOS files](imagens/app-en/02-sega-cd-bios-en.png)
 
 1. Click **Select the BIOS files…** and pick your files (you can select all three at once). The program recognises each region (USA, Europe, Japan) by content, not by file name, and tells you what cannot be used as a CD BIOS.
-2. Click **Write to the card and check**. The program writes `mcd-us.bin`, `mcd-eu.bin` and `mcd-jp.bin` to `MEGA/bios`, reads them back and compares. No other file on the card is touched.
+2. Click **Write to the card and check**. The program writes `mcd-us.bin`, `mcd-eu.bin` and `mcd-jp.bin` to `MEGA/bios`, reads them back and compares. No other file on the card is touched. On a new card, with no `MEGA` folder, the program creates `MEGA/bios` in this step; the rest of the system goes in on the Write page.
 3. With all three verified, the game list appears.
+
+![Sega CD page, box cover](imagens/app-en/07-cd-box-en.png)
 
 ![Sega CD page, disc cover](imagens/app-en/07-cd-cart-en.png)
 
 In the program CD games are treated as CDs: **one line per game**, and the second cover style is the **Disc**. On the card they stay as the console expects: one folder per game, with the `.cue` and `.bin` inside.
 
-**Add games…** accepts:
+**Add games…** and **Add folder…** accept:
 
 - `.cue` (with the `.bin` files beside it): copied into a folder named after the game;
-- `.chd`: converted to **bin + cue** on the computer before entering the list. The program asks where to keep the result.
+- `.chd`: the Mega EverDrive Pro does not open CHD, so the program converts it to **bin + cue** on the computer before adding the game to the list. It tells you how many games will be converted, asks for the computer folder where the result is kept (prefer one outside the collection folder) and shows the current game and the MB written so far in the bar. Each game takes from seconds to a few minutes and uses the size of the CD. You can cancel.
 
-Multi-disc games: the files go in the same folder, with the same name and the number at the end (`Night Trap 1.cue`, `Night Trap 2.cue`).
+![Notice before converting the CHD games](imagens/app-en/19-chd-aviso-en.png)
+
+Multi-disc games: the files go in the same folder, with the same name and the number at the end (`Night Trap 1.cue`, `Night Trap 2.cue`). In the source, the program reads as one game both `Game (Disc 1)` and `Game (Disc 2)` and `Game 1.cue` and `Game 2.cue` inside the `Game` folder.
+
+Collection with the same game twice: if the folder has the game as `.chd` and also as bin + cue, the `.chd` is left out and nothing is converted for no reason. If the same bin + cue game is in two subfolders, the one closer to the top goes in. The message box says how many were left out.
 
 ## 6. Cheats
 
 **Fetch cheats** downloads the codes from libretro-database for the **Mega Drive, 32X and Sega CD** games that have none yet and prepares each game's `MEGA/gamedata/<game file>/cheats.txt`. The `cheats.txt` files already on the card are **not replaced**.
+
+A big list means hundreds of small files. If the connection fails, the program retries by itself; if it drops for good halfway, the cheats that already arrived stay in the list and a notice says at which game it stopped. Click **Fetch cheats** again to go on: what was already downloaded is not downloaded again.
+
+**View cheats…**, in the right-hand panel, shows the codes of the selected game.
+
+![A game's cheats](imagens/app-en/18-cheats-en.png)
 
 On the console: A on the game, **Cheats**, switch on the ones you want and start the game.
 
@@ -135,18 +187,27 @@ On the left are the **card's themes**. The program does not delete themes.
 - **Import .bgr…**: adds `.bgr` themes you have on the computer to the list.
 - **Drop new theme**: removes from the list a theme not written yet.
 
+Below are the **themes in the program**: 60 ready-made themes that ship with the Manager.
+
+- **Put the selected ones on the card** and **Put all on the card**: the themes go in on the next write. A theme the card already has under the same name is not replaced.
+- **Open in the creator**: loads the theme's image, colours, styles and scroll into the creator, so you can change it and create your own theme under another name. The font goes back to the default: pick another one if you want.
+
 ### Theme creator
 
 ![Theme creator with a background image](imagens/app-en/11-temas-imagem-en.png)
 
 1. **Name**: up to 23 letters, no accents (it is the name shown in the console's theme list).
-2. **Background image** (optional): any image; the program fits it to the console's screen (320×224) and reduces the colours.
-3. **Colours**: background, bars, file text, selected item, folder text and messages.
-4. **Header, Footer and File list**: the style each part is drawn in.
-5. **Background scroll**: horizontal and vertical, from -128 to 127 (0 = still).
-6. **Create theme** puts the theme on the list for the next write. **Save .bgr to the computer…** only keeps the file.
+2. **Background image** (optional): any image, any size. The program resizes it to the console's screen (320×224) and converts it to the 16 colours the menu accepts.
+3. **Image fit**: **Fill** (covers the whole screen and crops the excess), **Fit whole** (the whole image, with borders in the background colour) or **Stretch**. An image already in the menu's format goes through unchanged.
+4. **Font**: Menu default, Bold with shadow, Thin, Outlined, or **Other**, to use your own 128×64 paletted PNG in the megatheme font format.
+5. **Colours**: background, bars, file text, selected item, folder text, messages and font shadow (used by the fonts with a shadow or outline).
+6. **Header, Footer and File list**: the style each part is drawn in.
+7. **Scroll H and V**: background scroll, horizontal and vertical, from -128 to 127 (0 = still). The speed is the value divided by 8, in pixels per frame. A negative H value moves the background to the left.
+8. **Create theme** puts the theme on the list for the next write. **Save .bgr to the computer…** only keeps the file.
 
-The preview is approximate: the console uses the menu's font.
+![Theme created and placed on the list](imagens/app-en/12-temas-criado-en.png)
+
+The preview shows the MGR Drive OS menu as it looks on the console: the list on the left, the cover of the selected game (in the Box or Cart style in use in the program) and the info card in its frame, with the chosen font, colours and fit. The background scrolls in the preview as in the theme, including themes opened in the creator that have one speed per strip of the screen. The cover comes from the cover database; without the database on the computer, the preview shows only the place of the image.
 
 ## 8. Write page
 
@@ -157,6 +218,12 @@ The preview is approximate: the console uses the menu's font.
 3. Whatever was replaced goes to the **backups folder** on the computer (File > Open the backups folder), along with an `alteracoes.json` listing what changed. Cover packages (`.pak`) are not backed up, because the program rebuilds them.
 
 If the card is swapped or changed after the plan, the program asks you to prepare it again.
+
+### New card
+
+![Write plan on a new card](imagens/app-en/17-cartao-novo-plano-en.png)
+
+On a card without the `MEGA` folder, the plan starts with the **System** rows: the `MEGA` folder files of the official v26.1206 firmware, which ship inside the program. Then come the menu, the themes and the games. The Sega CD BIOS files do not ship with the program: write yours on the Sega CD page.
 
 ## 9. The menu on the console
 
@@ -183,8 +250,14 @@ If the card is swapped or changed after the plan, the program asks you to prepar
 |---|---|
 | 1 | genre |
 | 2 | publisher and year |
-| 3 | region and number of cheats |
+| 3 | region and number of cheats (the slots used in the game's cheat list; a two-code cheat uses two) |
 | 4 | size and number of players |
+
+### Sega CD
+
+A CD game's folder shows the box or the disc cover, and so does the `.cue` file inside it. The info card gives the number of discs. In the root, the **Sega CD** folder counts one game per disc.
+
+![Sega CD game in the menu](imagens/menu-sega-cd.png)
 
 ### Game menu (A on a game)
 
@@ -200,9 +273,45 @@ A single list, in three blocks separated by a blank line:
 
 The items in bold belong to MGR Drive OS; the others are the official menu's.
 
+**Cover type**: A switches between **Box** and **Cart** (the cartridge; on Sega CD, the disc). It applies to every console and is saved on the card.
+
 **Themes**: the list is paged; A applies the theme at once and the list stays open; B leaves.
 
-**Controller test**: starts a test program that shows every pressed button on screen.
+**Language**: A switches the menu to the other language and the notice "Power the console off and on" appears. The change only takes effect after **turning the console off and on** (Reset is not enough). The theme and the cover type stay the same. Do not turn the console off before the notice appears: at that moment the menu is rewriting its own file. If power fails right then, write the menu again with the Manager.
+
+### Controller test
+
+A test program that comes with MGR Drive OS. It shows a picture of the controller and lights up in green every pressed button. It tells whether the console is reading the pad as **3 or 6 buttons** (wireless ones included), whether a button fails and whether both ports answer.
+
+**Open:** Main menu (C) > Options > **Controller test**, the last item. The test starts at once. The Manager writes the test program to `MEGA/mgr/teste-controle.md` together with the menu.
+
+**Leave:** use the **In-Game Menu** combination (with "In-Game Menu" on in Options) or the console's Reset (with "Reset To Menu" on). The test becomes the "last game": START in the menu opens the test again.
+
+![3-button pad: right, B and Start pressed](imagens/controle-3-botoes.png)
+
+![6-button pad: left, A and Y pressed](imagens/controle-6-botoes.png)
+
+The test's own text is in Portuguese in both menu languages: `PORTA` = port, `AUSENTE` = none, `BOTOES` = buttons, `LEITURAS` = reads, `TROCA` = switch.
+
+| On screen | What it is |
+|---|---|
+| `SEGA 3 BOTOES`, `SEGA 6 BOTOES` or `8BITDO M30 2.4G` | the picture in use |
+| `A+B+C 3s:TROCA` | hold A+B+C for 3 seconds to switch the picture by hand |
+| Controller picture | every pressed button lights up in green in its place |
+| `PORTA 1` and `PORTA 2` | the type read right now (`AUSENTE`, `3 BOTOES` or `6 BOTOES`) and the pressed buttons |
+| `LEITURAS` | the 8 raw reads of port 1 in each frame, in hexadecimal |
+
+**The buttons on the PORTA lines** always come in the same order, `UDLRABCSXYZM`: up, down, left, right, A, B, C, Start, X, Y, Z and Mode. A pressed button shows its letter; a released one, a dash. `--L-A----Y--` means left, A and Y.
+
+![6-button pad on port 1 with everything pressed, and a 3-button pad on port 2](imagens/controle-6-todos.png)
+
+**The picture follows the pad on port 1.** It switches by itself to the 3-button or the 6-button one when the type read changes (in under a second). Holding A+B+C for 3 seconds switches the picture by hand, in this order: Sega 3-button, Sega 6-button, 8BitDo M30 2.4G. The picture only changes the drawing; the buttons are read the same way.
+
+![The 8BitDo M30 2.4G picture](imagens/controle-m30.png)
+
+**How to read the LEITURAS line.** The console reads the pad 8 times per frame, toggling one signal of the connector (TH). On a 3-button pad the reads repeat in pairs (`67 13 67 13 67 13 67 13`). On a 6-button pad the **sixth read ends in 0**: that is how the pad identifies itself. The seventh carries X, Y, Z and Mode, and the eighth ends in F (`7B 23 7B 23 7B 20 7D 2F`). If you have a 6-button pad and the sixth read does not end in 0, the console is seeing it as a 3-button pad.
+
+The test was made to work with "In-Game Menu" on: it waits a moment after each frame before reading the pad, so the cartridge's own read does not disturb the 6-button pad's count.
 
 ## 11. Going back to the official menu
 

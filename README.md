@@ -23,10 +23,13 @@ Um projeto [Maniaco Game Room](https://www.maniacogameroom.com.br/).
 - **Cheats prontos** para Mega Drive, 32X e Sega CD: é só abrir o menu do jogo e ligar.
 - **Temas**: lista paginada nas Opções; o tema é aplicado na hora, sem sair da lista.
 - **Menu Opções reorganizado** em blocos, com **Tipo de capa**, **Temas**, **Idioma** e **Teste de controle**.
+- **Teste de controle** nas Opções: mostra a foto do controle, acende cada botão apertado e diz se ele é lido como de 3 ou de 6 botões, nas duas portas.
 - **Nome comprido rola** na linha selecionada; a extensão do arquivo não aparece.
 - Tudo o que o menu oficial faz continua igual: save state, menu no jogo, MegaKey, relógio, operações de arquivo.
 
 ![Capa no estilo Box e no estilo Cart, com a ficha do jogo](imagens/menu-box-cart.png)
+
+![Teste de controle](imagens/controle-6-todos.png)
 
 ## O aplicativo: MGR Drive OS · Gerenciador
 
@@ -35,20 +38,20 @@ Um projeto [Maniaco Game Room](https://www.maniacogameroom.com.br/).
 Uma página para cada console (**Mega Drive, Master System, 32X, Sega CD e NES**), uma para o **Sistema**, uma para os **Temas** e uma para **Gravar**. Com ele você:
 
 1. **confere o cartão SD**: formato (FAT32), espaço livre, versão do menu, BIOS do Sega CD;
-2. **instala ou atualiza o MGR Drive OS** no cartão, em português ou inglês;
-3. **lê os jogos que já estão no cartão** e põe mais jogos a partir do computador;
+2. **instala ou atualiza o MGR Drive OS** no cartão, em português ou inglês; num **cartão novo** ele cria a pasta `MEGA` do firmware oficial v26.1206 sozinho, sem você baixar nada;
+3. **lê os jogos que já estão no cartão** e põe mais jogos ou **pastas inteiras** do computador, do jeito que estão ou com **nomes limpos** e **uma pasta por região**, console por console;
 4. **dá capa a cada jogo**, a partir do **banco de capas** (mais de 26 mil imagens já convertidas para o console): o painel alterna entre **Box** e **Cart**, e você pode **escolher outra** imagem do banco, **enviar a sua** ou tirar a imagem;
 5. **monta a ficha** de cada jogo (gênero, produtora, ano, região, cheats, tamanho, jogadores);
 6. **busca os cheats** de Mega Drive, 32X e Sega CD e grava o `cheats.txt` de cada jogo;
 7. **Sega CD**: só libera a página depois que você seleciona as **três BIOS**, e o programa as grava no cartão e confere; converte jogos em **CHD** para **bin + cue**;
-8. **cria temas** com a sua imagem de fundo e as suas cores, ou importa temas `.bgr`;
+8. traz **60 temas prontos** e **cria temas** com a sua imagem de fundo (redimensionada e convertida para o menu), as suas cores e quatro fontes, ou importa temas `.bgr`;
 9. **mostra o plano** do que vai gravar, **grava conferindo cada arquivo** e guarda **backup** do que foi trocado.
 
 O programa não apaga jogos nem temas do cartão.
 
 ## Como usar
 
-1. Atualize o Mega EverDrive Pro para o firmware **v26.1206** (site da Krikzz), se ainda não estiver.
+1. Atualize o Mega EverDrive Pro para o firmware **v26.1206** (site da Krikzz), se ainda não estiver. A pasta `MEGA` do cartão o programa cria.
 2. Baixe o `MGR-Drive-OS-Gerenciador.exe` na página de [Releases](../../releases) e abra. Não precisa instalar.
 3. Ponha o cartão SD do cartucho no computador e escolha-o na página **Sistema**.
 4. Na página **Sistema**, baixe o **banco de capas**.
