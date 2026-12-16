@@ -110,7 +110,7 @@ Select a game. The panel shows the cover as the console will show it, and the in
 - **Upload image…**: uses an image from your computer; the program converts it to the console's format.
 - **Remove image**: the game gets no image in that style.
 - **Back to default**: undoes your choice and returns to the image the cover database picks for the game, even if the card already has another one written.
-- **View cheats…**: shows the game's cheats.
+- **Edit cheats…**: shows, creates and changes the game's cheats (section 6).
 - **Drop from list**: removes a game you added and have not written yet. The program **does not delete** games already on the card.
 
 ![Mega Drive page, Cart style](imagens/app-en/04-md-cart-en.png)
@@ -162,17 +162,26 @@ In the program CD games are treated as CDs: **one line per game**, and the secon
 
 ![Notice before converting the CHD games](imagens/app-en/19-chd-aviso-en.png)
 
-Multi-disc games: the files go in the same folder, with the same name and the number at the end (`Night Trap 1.cue`, `Night Trap 2.cue`). In the source, the program reads as one game both `Game (Disc 1)` and `Game (Disc 2)` and `Game 1.cue` and `Game 2.cue` inside the `Game` folder.
+Multi-disc games: the files go in the same folder, with the same name and the number at the end (`Night Trap 1.cue`, `Night Trap 2.cue`). In the source, the program reads as one game both `Game (Disc 1)` and `Game (Disc 2)` and `Game 1.cue` and `Game 2.cue` inside the `Game` folder. The `(Disc 1)`, `(Disc 2)` discs may also be in a folder each.
 
 Collection with the same game twice: if the folder has the game as `.chd` and also as bin + cue, the `.chd` is left out and nothing is converted for no reason. If the same bin + cue game is in two subfolders, the one closer to the top goes in. The message box says how many were left out.
 
 ## 6. Cheats
 
-**Fetch cheats** downloads the codes from libretro-database for the **Mega Drive, 32X and Sega CD** games that have none yet and prepares each game's `MEGA/gamedata/<game file>/cheats.txt`. The `cheats.txt` files already on the card are **not replaced**.
+**Fetch cheats** downloads the codes from libretro-database for the **Mega Drive, 32X and Sega CD** games that have none yet and prepares each game's `MEGA/gamedata/<game file>/cheats.txt`. Fetching **does not replace** the `cheats.txt` files already on the card.
 
 A big list means hundreds of small files. If the connection fails, the program retries by itself; if it drops for good halfway, the cheats that already arrived stay in the list and a notice says at which game it stopped. Click **Fetch cheats** again to go on: what was already downloaded is not downloaded again.
 
-**View cheats…**, in the right-hand panel, shows the codes of the selected game.
+**Edit cheats…**, in the right-hand panel, opens the 16 cheat slots of the selected game (the cartridge's limit). It works for Mega Drive, 32X and Sega CD.
+
+- Type the **name** (up to 20 letters; accents are removed) and the **code**. Game Genie (`AX2T-AA8Y`) and 16-bit RAW (`FFFE12:0009`) are accepted. 8-bit codes (`FFFE12:09`) do not fit in the cartridge's file.
+- **On** leaves the cheat already ticked on the console.
+- **▲ ▼** change the order and **✕** deletes the slot.
+- **Paste copied codes**: copy the text of a site with the names and codes (Ctrl+C) and click the button. The cheats go into the free slots, switched off. A cheat with several codes uses one slot per code and only goes in whole.
+- In red, what stops you from saving (wrong code format, name or code missing). **Repeated code** is only a warning.
+- **Save** keeps the edit in the program. It goes to the card with **Write to the card**, shows in the plan as **Edited cheats**, and the old file stays in the backup. If the game's cheats change on the card before that (on the console, for example), the program drops the edit and says so in the messages.
+
+The program checks how the code is written, **not whether it works in the game**: the code must be for the same region and version as your file.
 
 ![A game's cheats](imagens/app-en/18-cheats-en.png)
 
@@ -215,7 +224,7 @@ The preview shows the MGR Drive OS menu as it looks on the console: the list on 
 
 1. **Prepare plan**: the program builds everything (menu, cover packages `box.pak` and `cart.pak`, folder cards, cheats, themes, games to copy) and shows the list of files it will create or replace, with sizes. Nothing is written yet.
 2. **Write to the card**: asks for confirmation, writes and **verifies every file** by reading it back. The menu (`megaos.dat`) is written last.
-3. Whatever was replaced goes to the **backups folder** on the computer (File > Open the backups folder), along with an `alteracoes.json` listing what changed. Cover packages (`.pak`) are not backed up, because the program rebuilds them.
+3. Whatever was replaced goes to the **backups folder** on the computer (File > Open the backups folder), along with an `alteracoes.json` listing what changed and, if the write stopped halfway, the reason. Cover packages (`.pak`) are not backed up, because the program rebuilds them.
 
 If the card is swapped or changed after the plan, the program asks you to prepare it again.
 
@@ -239,6 +248,7 @@ On a card without the `MEGA` folder, the plan starts with the **System** rows: t
 
 - **Root**: **Favourites** (star) and **Recents** (clock) always sit at the top. A on them opens the list. The console folders show a picture of the console and the number of games.
 - **Game list**: the cover and info card appear to the right of the selected game. Long names scroll by themselves.
+- **Order**: Road Rash, Road Rash II and Road Rash 3 appear in that order, and 2 comes before 10. Folders with more than 2,560 items keep the cartridge's original order.
 
 ![Box and Cart](imagens/menu-box-cart.png)
 
@@ -262,6 +272,9 @@ A CD game's folder shows the box or the disc cover, and so does the `.cue` file 
 ### Game menu (A on a game)
 
 Start Game, Cheats, Game Data, Rom Info, Configure, **Add favorite / Del favorite** and File Ops. On a Sega CD game you get **Open Folder** and **Add favorite**. Opened from the Favourites list, the same menu is used to remove a favourite.
+
+- **Start Game**: left or right turns the item into **Start Mode-A**. In Mode-A the cartridge behaves like a single-game cartridge: from then on the console powers up straight into that game. To leave it, power the console on while holding **C**. It is a feature of the official menu.
+- **Game Data**: opens that game's folder in `MEGA/gamedata`, with the files the cartridge keeps for it, such as `cheats.txt`.
 
 ## 10. Options (Main menu > Options)
 
@@ -335,3 +348,7 @@ The `MEGA/mgr` folder can stay: the official menu does not use it. Your saves an
 | I cannot open the menu during a Sega CD game | The cartridge has no in-game menu for CD. Use the console's Reset with "Reset To Menu" on. |
 | I want to undo a write | The replaced files are in the backups folder (section 8). |
 | Windows blocks the program | That is SmartScreen: "More info" > "Run anyway". Check the file's SHA-256 against the release's `SHA256.txt`. |
+
+---
+
+© 2026 Maniaco Game Room. All rights reserved. Copying, modifying, selling or reverse engineering MGR Drive OS and the Manager is prohibited: see the [licence](LICENCA.md).

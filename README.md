@@ -24,6 +24,7 @@ Um projeto [Maniaco Game Room](https://www.maniacogameroom.com.br/).
 - **Temas**: lista paginada nas Opções; o tema é aplicado na hora, sem sair da lista.
 - **Menu Opções reorganizado** em blocos, com **Tipo de capa**, **Temas**, **Idioma** e **Teste de controle**.
 - **Teste de controle** nas Opções: mostra a foto do controle, acende cada botão apertado e diz se ele é lido como de 3 ou de 6 botões, nas duas portas.
+- **Ordem natural na lista**: Road Rash, Road Rash II e Road Rash 3 aparecem nessa ordem, e o 2 vem antes do 10. Nenhum arquivo é renomeado.
 - **Nome comprido rola** na linha selecionada; a extensão do arquivo não aparece.
 - Tudo o que o menu oficial faz continua igual: save state, menu no jogo, MegaKey, relógio, operações de arquivo.
 
@@ -42,7 +43,7 @@ Uma página para cada console (**Mega Drive, Master System, 32X, Sega CD e NES**
 3. **lê os jogos que já estão no cartão** e põe mais jogos ou **pastas inteiras** do computador, do jeito que estão ou com **nomes limpos** e **uma pasta por região**, console por console;
 4. **dá capa a cada jogo**, a partir do **banco de capas** (mais de 26 mil imagens já convertidas para o console): o painel alterna entre **Box** e **Cart**, e você pode **escolher outra** imagem do banco, **enviar a sua** ou tirar a imagem;
 5. **monta a ficha** de cada jogo (gênero, produtora, ano, região, cheats, tamanho, jogadores);
-6. **busca os cheats** de Mega Drive, 32X e Sega CD e grava o `cheats.txt` de cada jogo;
+6. **busca os cheats** de Mega Drive, 32X e Sega CD, grava o `cheats.txt` de cada jogo e tem um **editor** para você criar e mudar os seus;
 7. **Sega CD**: só libera a página depois que você seleciona as **três BIOS**, e o programa as grava no cartão e confere; converte jogos em **CHD** para **bin + cue**;
 8. traz **60 temas prontos** e **cria temas** com a sua imagem de fundo (redimensionada e convertida para o menu), as suas cores e quatro fontes, ou importa temas `.bgr`;
 9. **mostra o plano** do que vai gravar, **grava conferindo cada arquivo** e guarda **backup** do que foi trocado.
@@ -76,7 +77,7 @@ O passo a passo completo, com todas as telas, está no **[manual](MANUAL.md)**.
 - **Menu no jogo em Sega CD**: o cartucho não tem. Para voltar ao menu use o Reset do console com "Reset volta ao menu" ligado nas Opções.
 - **NES e 32X** têm ficha e, quando o banco tem a imagem, capa; nem todo jogo tem imagem no banco.
 - **Favoritos**: até 21; o 22º tira o mais antigo. As listas de Favoritos e Recentes são só de texto.
-- No estilo Box a ficha de 4 linhas encosta no pé da caixa.
+- Pastas com mais de 2.560 itens ficam na ordem original do cartucho.
 - Temas com fonte própria em caixa alta mostram a letra acentuada achatada.
 - Descrições dos cheats sem acento.
 
@@ -84,4 +85,4 @@ O passo a passo completo, com todas as telas, está no **[manual](MANUAL.md)**.
 
 O menu é uma modificação do sistema oficial do Mega EverDrive Pro, de **Krikzz**. Capas: packs feitos pela comunidade e LaunchBox Games Database. Cheats: libretro-database. A lista completa está em [TERCEIROS.md](TERCEIROS.md).
 
-Uso gratuito, sem garantia: veja a [licença](LICENCA.md).
+**© 2026 Maniaco Game Room. Todos os direitos reservados.** Uso pessoal gratuito, sem garantia. É proibido copiar, modificar, vender ou fazer **engenharia reversa** do MGR Drive OS e do Gerenciador: veja a [licença](LICENCA.md).

@@ -110,7 +110,7 @@ Selecione um jogo. O painel mostra a capa como o console vai mostrar, e a ficha.
 - **Enviar imagem…**: usa uma imagem do seu computador; o programa converte para o formato do console.
 - **Tirar imagem**: o jogo fica sem imagem naquele estilo.
 - **Voltar ao padrão**: desfaz a sua escolha e volta à imagem que o banco de capas indica para o jogo, mesmo que o cartão já tenha outra gravada.
-- **Ver cheats…**: mostra os cheats do jogo.
+- **Editar cheats…**: mostra, cria e muda os cheats do jogo (seção 6).
 - **Tirar da lista**: tira um jogo que você adicionou e ainda não gravou. O programa **não apaga** jogos que já estão no cartão.
 
 ![Página Mega Drive, estilo Cart](imagens/app-pt/04-md-cart-pt.png)
@@ -162,17 +162,26 @@ No programa os jogos de CD são tratados como CD: **uma linha por jogo**, e o se
 
 ![Aviso antes de converter os jogos em CHD](imagens/app-pt/19-chd-aviso-pt.png)
 
-Jogo de vários discos: os arquivos ficam na mesma pasta, com o mesmo nome e o número no fim (`Night Trap 1.cue`, `Night Trap 2.cue`). Na origem, o programa entende como um jogo só tanto `Jogo (Disc 1)` e `Jogo (Disc 2)` quanto `Jogo 1.cue` e `Jogo 2.cue` dentro da pasta `Jogo`.
+Jogo de vários discos: os arquivos ficam na mesma pasta, com o mesmo nome e o número no fim (`Night Trap 1.cue`, `Night Trap 2.cue`). Na origem, o programa entende como um jogo só tanto `Jogo (Disc 1)` e `Jogo (Disc 2)` quanto `Jogo 1.cue` e `Jogo 2.cue` dentro da pasta `Jogo`. Os discos `(Disc 1)`, `(Disc 2)` também podem estar cada um na sua pasta.
 
 Coleção com o mesmo jogo duas vezes: se a pasta traz o jogo em `.chd` e também em bin + cue, o `.chd` fica de fora e nada é convertido à toa. Se o mesmo jogo em bin + cue está em duas subpastas, entra o da pasta mais perto do topo. O quadro de mensagens diz quantos ficaram de fora.
 
 ## 6. Cheats
 
-**Buscar cheats** baixa os códigos do libretro-database para os jogos de **Mega Drive, 32X e Sega CD** que ainda não têm, traduz os nomes mais comuns e prepara o arquivo `MEGA/gamedata/<arquivo do jogo>/cheats.txt` de cada um. Os `cheats.txt` que já estão no cartão **não são trocados**.
+**Buscar cheats** baixa os códigos do libretro-database para os jogos de **Mega Drive, 32X e Sega CD** que ainda não têm, traduz os nomes mais comuns e prepara o arquivo `MEGA/gamedata/<arquivo do jogo>/cheats.txt` de cada um. A busca **não troca** os `cheats.txt` que já estão no cartão.
 
 Numa lista grande são centenas de arquivos pequenos. Se a conexão falhar, o programa tenta de novo sozinho; se cair de vez no meio, os cheats que já vieram ficam na lista e um aviso diz em que jogo parou. Clique em **Buscar cheats** de novo para continuar: o que já foi baixado não é baixado outra vez.
 
-**Ver cheats…**, no painel da direita, mostra os códigos do jogo selecionado.
+**Editar cheats…**, no painel da direita, abre as 16 vagas de cheats do jogo selecionado (o limite do cartucho). Vale para Mega Drive, 32X e Sega CD.
+
+- Escreva o **nome** (até 20 letras; acentos são tirados) e o **código**. São aceitos Game Genie (`AX2T-AA8Y`) e RAW de 16 bits (`FFFE12:0009`). Códigos de 8 bits (`FFFE12:09`) não cabem no arquivo do cartucho.
+- **Ligado** deixa o cheat já marcado no console.
+- **▲ ▼** mudam a ordem e **✕** apaga a vaga.
+- **Colar códigos copiados**: copie o texto de um site com os nomes e os códigos (Ctrl+C) e clique no botão. Os cheats entram nas vagas livres, desligados. Um cheat de vários códigos ocupa uma vaga por código e só entra inteiro.
+- Em vermelho, o que impede de salvar (código fora do formato, falta o nome ou o código). **Código repetido** é só um aviso.
+- **Salvar** guarda a edição no programa. Ela vai para o cartão em **Gravar no cartão**, aparece no plano como **Cheats editados**, e o arquivo antigo fica no backup. Se os cheats do jogo mudarem no cartão antes disso (no console, por exemplo), o programa descarta a edição e avisa nas mensagens.
+
+O programa confere como o código está escrito, **não se ele funciona no jogo**: o código precisa ser da mesma região e versão do seu arquivo.
 
 ![Cheats de um jogo](imagens/app-pt/18-cheats-pt.png)
 
@@ -215,7 +224,7 @@ A prévia mostra o menu do MGR Drive OS como ele fica no console: a lista à esq
 
 1. **Preparar plano**: o programa monta tudo (menu, pacotes de capas `box.pak` e `cart.pak`, fichas das pastas, cheats, temas, jogos a copiar) e mostra a lista de arquivos que vai criar ou substituir, com o tamanho. Nada é gravado ainda.
 2. **Gravar no cartão**: pede confirmação, grava e **confere cada arquivo** lendo de volta. O menu (`megaos.dat`) é o último a ser gravado.
-3. O que foi substituído vai para a **pasta de backups** no computador (Arquivo > Abrir a pasta de backups), junto com um `alteracoes.json` que lista o que mudou. Os pacotes de capas (`.pak`) não entram no backup, porque são refeitos pelo programa.
+3. O que foi substituído vai para a **pasta de backups** no computador (Arquivo > Abrir a pasta de backups), junto com um `alteracoes.json` que lista o que mudou e, se a gravação parou no meio, o motivo. Os pacotes de capas (`.pak`) não entram no backup, porque são refeitos pelo programa.
 
 Se o cartão for trocado ou mexido depois do plano, o programa pede para preparar de novo.
 
@@ -239,6 +248,7 @@ Num cartão sem a pasta `MEGA`, o plano começa pelas linhas **Sistema**: são o
 
 - **Raiz**: **Favoritos** (estrela) e **Recentes** (relógio) ficam sempre no topo. A neles abre a lista. As pastas dos consoles mostram a foto do console e a quantidade de jogos.
 - **Lista de jogos**: a capa e a ficha aparecem à direita do jogo selecionado. Nome comprido rola sozinho.
+- **Ordem**: Road Rash, Road Rash II e Road Rash 3 aparecem nessa ordem, e o 2 vem antes do 10. Pastas com mais de 2.560 itens ficam na ordem original do cartucho.
 
 ![Box e Cart](imagens/menu-box-cart.png)
 
@@ -262,6 +272,9 @@ A pasta de um jogo de CD mostra a capa da caixa ou do disco, e o arquivo `.cue` 
 ### Menu do jogo (A sobre um jogo)
 
 Iniciar jogo, Cheats, Dados do jogo, Info da ROM, Configurar, **Favoritar / Desfavoritar** e Operações. Em jogo de Sega CD aparecem **Abrir pasta** e **Favoritar**. Aberto pela lista de Favoritos, o mesmo menu serve para desfavoritar.
+
+- **Iniciar jogo**: com esquerda ou direita o item vira **Abrir Modo-A**. No Modo-A o cartucho se comporta como um cartucho de um jogo só: nas próximas vezes o console liga direto nesse jogo. Para sair, ligue o console segurando **C**. É uma função do menu oficial.
+- **Dados do jogo**: abre a pasta daquele jogo em `MEGA/gamedata`, com os arquivos que o cartucho guarda para ele, como o `cheats.txt`.
 
 ## 10. Opções (Menu principal > Opções)
 
@@ -335,3 +348,7 @@ A pasta `MEGA/mgr` pode ficar: o menu oficial não a usa. Seus saves e jogos nã
 | Não consigo abrir o menu durante um jogo de Sega CD | O cartucho não tem menu no jogo para CD. Use o Reset do console com "Reset volta ao menu" ligado. |
 | Quero desfazer uma gravação | Os arquivos trocados estão na pasta de backups (seção 8). |
 | O Windows bloqueia o programa | É o SmartScreen: "Mais informações" > "Executar assim mesmo". Confira o SHA-256 do arquivo com o `SHA256.txt` da release. |
+
+---
+
+© 2026 Maniaco Game Room. Todos os direitos reservados. É proibido copiar, modificar, vender ou fazer engenharia reversa do MGR Drive OS e do Gerenciador: veja a [licença](LICENCA.md).

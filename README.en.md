@@ -24,6 +24,7 @@ A [Maniaco Game Room](https://www.maniacogameroom.com.br/) project.
 - **Themes**: paged list in Options; the theme is applied at once, without leaving the list.
 - **Reorganised Options menu**, in blocks, with **Cover type**, **Themes**, **Language** and **Controller test**.
 - **Controller test** in Options: shows a picture of the controller, lights up every pressed button and tells whether the pad is read as 3 or 6 buttons, on both ports.
+- **Natural list order**: Road Rash, Road Rash II and Road Rash 3 appear in that order, and 2 comes before 10. No file is renamed.
 - **Long names scroll** on the selected line; the file extension is hidden.
 - Everything the official menu does still works the same: save states, in-game menu, MegaKey, clock, file operations.
 
@@ -42,7 +43,7 @@ One page per console (**Mega Drive, Master System, 32X, Sega CD and NES**), one 
 3. **read the games already on the card** and add more games or **whole folders** from your computer, as they are or with **clean names** and **one folder per region**, console by console;
 4. **give every game a cover** from the **cover database** (over 26,000 images already converted for the console): the panel switches between **Box** and **Cart**, and you can **choose another** image from the database, **send your own** or remove the image;
 5. **build the info card** for each game (genre, publisher, year, region, cheats, size, players);
-6. **fetch cheats** for Mega Drive, 32X and Sega CD and write each game's `cheats.txt`;
+6. **fetch cheats** for Mega Drive, 32X and Sega CD, write each game's `cheats.txt`, and create or change your own in an **editor**;
 7. **Sega CD**: the page only unlocks after you select the **three BIOS files** and the program writes them to the card and verifies them; it converts **CHD** games to **bin + cue**;
 8. ship **60 ready-made themes** and **create themes** with your own background image (resized and converted for the menu), your colours and four fonts, or import `.bgr` themes;
 9. **show the plan** of what will be written, **write verifying every file** and keep a **backup** of what was replaced.
@@ -76,7 +77,7 @@ The full walkthrough, with every screen, is in the **[manual](MANUAL.en.md)**.
 - **In-game menu on Sega CD**: the cartridge has none. To return to the menu use the console's Reset with "Reset to menu" on in Options.
 - **NES and 32X** get an info card and, when the database has the image, a cover; not every game has an image in the database.
 - **Favourites**: up to 21; the 22nd drops the oldest. The Favourites and Recents lists are text only.
-- In Box style the 4-line info card touches the bottom of the box.
+- Folders with more than 2,560 items keep the cartridge's original order.
 - Themes with their own upper-case font show accented letters squashed.
 - Cheat descriptions have no accents.
 
@@ -84,4 +85,4 @@ The full walkthrough, with every screen, is in the **[manual](MANUAL.en.md)**.
 
 The menu is a modification of the official Mega EverDrive Pro system, by **Krikzz**. Covers: community-made packs and the LaunchBox Games Database. Cheats: libretro-database. The full list is in [TERCEIROS.md](TERCEIROS.md).
 
-Free to use, no warranty: see the [licence](LICENCA.md).
+**© 2026 Maniaco Game Room. All rights reserved.** Free for personal use, no warranty. Copying, modifying, selling or **reverse engineering** MGR Drive OS and the Manager is prohibited: see the [licence](LICENCA.md).
