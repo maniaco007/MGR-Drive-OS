@@ -7,6 +7,7 @@ Este manual tem duas partes: o **Gerenciador** (o programa do computador, seçõ
 ## 1. Antes de começar
 
 - O MGR Drive OS é o menu oficial do **Mega EverDrive Pro** modificado. Ele foi feito sobre o firmware **v26.1206** e testado num cartucho com essa versão: se o seu é mais antigo, atualize-o pelo site da Krikzz antes de instalar.
+- **Instale o firmware oficial antes, não depois.** O pacote `.efu` da Krikzz põe o menu original de volta no cartão. Se você o instalou ou reinstalou depois, abra o Gerenciador e grave de novo (seção 8). Não formate o cartão.
 - **Cartão novo ou vazio**: não precisa baixar nada. O Gerenciador traz os arquivos da pasta `MEGA` do firmware oficial v26.1206 e cria a pasta inteira na gravação (seção 8).
 - Tudo fica no **cartão SD**: o menu é o arquivo `MEGA/megaos.dat` e os dados extras ficam na pasta `MEGA/mgr`. Nada é gravado na memória do cartucho.
 - O cartão precisa estar em **FAT32**.
@@ -341,6 +342,7 @@ A pasta `MEGA/mgr` pode ficar: o menu oficial não a usa. Seus saves e jogos nã
 |---|---|
 | Jogo de Sega CD mostra "BIOS de CD não encontrada" | Grave as três BIOS pela página Sega CD (seção 5). |
 | O menu aparece sem capas | Confira em Opções > Tipo de capa e veja se a gravação terminou sem erro; o jogo pode não ter imagem no banco (use Enviar imagem…). |
+| O menu original voltou depois de instalar o firmware oficial | É o esperado: o `.efu` da Krikzz troca o `MEGA/megaos.dat`. Abra o Gerenciador, leia o cartão, prepare o plano e grave de novo. Não formate o cartão. |
 | O programa recusa o cartão | O cartão precisa estar em FAT32. |
 | Capa de outro jogo | Use **Escolher outra…** e procure pelo nome certo. |
 | Tela preta em jogo de SG-1000 | O cartucho não é compatível com SG-1000, também no menu oficial. |

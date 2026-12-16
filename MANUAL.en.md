@@ -7,6 +7,7 @@ This manual has two parts: the **Manager** (the computer program, sections 2 to 
 ## 1. Before you start
 
 - MGR Drive OS is the official **Mega EverDrive Pro** menu, modified. It was built on firmware **v26.1206** and tested on a cartridge running that version: if yours is older, update it from the Krikzz website before installing.
+- **Install the official firmware before, not after.** Krikzz's `.efu` package puts the original menu back on the card. If you installed or reinstalled it afterwards, open the Manager and write again (section 8). Do not format the card.
 - **New or empty card**: there is nothing to download. The Manager ships the `MEGA` folder files of the official v26.1206 firmware and creates the whole folder when it writes (section 8).
 - Everything lives on the **SD card**: the menu is the file `MEGA/megaos.dat` and the extra data sits in the `MEGA/mgr` folder. Nothing is written to the cartridge's memory.
 - The card must be **FAT32**.
@@ -341,6 +342,7 @@ The `MEGA/mgr` folder can stay: the official menu does not use it. Your saves an
 |---|---|
 | A Sega CD game shows "CD-bios not found" | Write the three BIOS files from the Sega CD page (section 5). |
 | The menu shows no covers | Check Options > Cover type and that the write finished without errors; the game may have no image in the database (use Upload image…). |
+| The original menu came back after installing the official firmware | This is expected: Krikzz's `.efu` replaces `MEGA/megaos.dat`. Open the Manager, read the card, prepare the plan and write again. Do not format the card. |
 | The program refuses the card | The card must be FAT32. |
 | Another game's cover | Use **Choose another…** and search for the right name. |
 | Black screen on an SG-1000 game | The cartridge is not compatible with SG-1000, with the official menu too. |
