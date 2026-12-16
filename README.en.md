@@ -60,6 +60,8 @@ The program never deletes games or themes from the card.
 6. On the **Write** page, click **Prepare plan**, read it, then **Write to the card**.
 7. Put the card back in the cartridge and switch the console on.
 
+> **Install the official firmware before, not after.** Krikzz's `.efu` package puts the original menu back on the card. If that happens, open the Manager and write again. Do not format the card.
+
 The full walkthrough, with every screen, is in the **[manual](MANUAL.en.md)**.
 
 ## Requirements

@@ -60,6 +60,8 @@ O programa não apaga jogos nem temas do cartão.
 6. Na página **Gravar**, clique em **Preparar plano**, leia e depois em **Gravar no cartão**.
 7. Ponha o cartão no cartucho e ligue o console.
 
+> **Instale o firmware oficial antes, não depois.** O pacote `.efu` da Krikzz põe o menu original de volta no cartão. Se isso acontecer, abra o Gerenciador e grave de novo. Não formate o cartão.
+
 O passo a passo completo, com todas as telas, está no **[manual](MANUAL.md)**.
 
 ## Requisitos
