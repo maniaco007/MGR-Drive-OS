@@ -1,6 +1,6 @@
 # MGR Drive OS manual
 
-**Version 1.0.0** · [Português](MANUAL.md) · A [Maniaco Game Room](https://www.maniacogameroom.com.br/) project
+**Version 1.0.1** · [Português](MANUAL.md) · A [Maniaco Game Room](https://www.maniacogameroom.com.br/) project
 
 This manual has two parts: the **Manager** (the computer program, sections 2 to 8) and the **menu on the console** (sections 9 to 12).
 
@@ -295,9 +295,11 @@ The items in bold belong to MGR Drive OS; the others are the official menu's.
 
 ### Controller test
 
-A test program that comes with MGR Drive OS. It shows a picture of the controller and lights up in green every pressed button. It tells whether the console is reading the pad as **3 or 6 buttons** (wireless ones included), whether a button fails and whether both ports answer.
+A test program that comes with MGR Drive OS. It shows a picture of the controller on each port and lights up in green every pressed button. It tells whether the console is reading the pad as **3 or 6 buttons** (wireless ones included), whether a button fails and whether both ports answer.
 
 **Open:** Main menu (C) > Options > **Controller test**, the last item. The test starts at once. The Manager writes the test program to `MEGA/mgr/teste-controle.md` together with the menu.
+
+**Coming from version 1.0.0:** the second controller's picture only lights up from 1.0.1 on. Open Manager 1.0.1, read the card, leave **Install or update the system and the menu** ticked, prepare the plan and write: `MEGA/mgr/teste-controle.md` shows up as **update**. The console menu has not changed.
 
 **Leave:** use the **In-Game Menu** combination (with "In-Game Menu" on in Options) or the console's Reset (with "Reset To Menu" on). The test becomes the "last game": START in the menu opens the test again.
 
@@ -305,25 +307,28 @@ A test program that comes with MGR Drive OS. It shows a picture of the controlle
 
 ![6-button pad: left, A and Y pressed](imagens/controle-6-botoes.png)
 
-The test's own text is in Portuguese in both menu languages: `PORTA` = port, `AUSENTE` = none, `BOTOES` = buttons, `LEITURAS` = reads, `TROCA` = switch.
+**One pad connected**, on either port: its picture fills the screen. **Two pads:** both pictures sit side by side, port 1 on the left and port 2 on the right, and each one lights up only its own pad's buttons. Plugging or unplugging a pad while the test is open rearranges the screen by itself, in under a second.
+
+![6-button pad on port 1 with everything pressed, and a 3-button pad on port 2 with B and Start](imagens/controle-6-todos.png)
+
+![A single pad, on port 2: right, B and Z pressed](imagens/controle-porta-2.png)
+
+The test's own text is in Portuguese in both menu languages: `PORTA` = port, `AUSENTE` = none, `BOTÕES` = buttons, `Segure A+B+C 3s: Troca o Modelo` = hold A+B+C for 3 s: switches the model.
 
 | On screen | What it is |
 |---|---|
-| `SEGA 3 BOTOES`, `SEGA 6 BOTOES` or `8BITDO M30 2.4G` | the picture in use |
-| `A+B+C 3s:TROCA` | hold A+B+C for 3 seconds to switch the picture by hand |
+| `SEGA 3 BOTÕES`, `SEGA 6 BOTÕES` or `8BITDO M30 2.4G` | the model of the picture in use |
 | Controller picture | every pressed button lights up in green in its place |
-| `PORTA 1` and `PORTA 2` | the type read right now (`AUSENTE`, `3 BOTOES` or `6 BOTOES`) and the pressed buttons |
-| `LEITURAS` | the 8 raw reads of port 1 in each frame, in hexadecimal |
+| `PORTA 1` and `PORTA 2` | the type read right now: `AUSENTE`, `3 BOTÕES` or `6 BOTÕES` |
+| Button row | D-pad, A, B, C, X, Y, Z, `S` (Start) and `M` (Mode); green is pressed, grey is released |
+| Number row | the port's 8 raw reads in each frame, in hexadecimal |
+| `Segure A+B+C 3s: Troca o Modelo` | hold A+B+C for 3 seconds on a pad to switch its picture by hand |
 
-**The buttons on the PORTA lines** always come in the same order, `UDLRABCSXYZM`: up, down, left, right, A, B, C, Start, X, Y, Z and Mode. A pressed button shows its letter; a released one, a dash. `--L-A----Y--` means left, A and Y.
-
-![6-button pad on port 1 with everything pressed, and a 3-button pad on port 2](imagens/controle-6-todos.png)
-
-**The picture follows the pad on port 1.** It switches by itself to the 3-button or the 6-button one when the type read changes (in under a second). Holding A+B+C for 3 seconds switches the picture by hand, in this order: Sega 3-button, Sega 6-button, 8BitDo M30 2.4G. The picture only changes the drawing; the buttons are read the same way.
+**The picture follows the pad.** It switches by itself to the 3-button or the 6-button one when the type read changes (in under a second). Holding A+B+C for 3 seconds switches that pad's picture by hand, in this order: Sega 3-button, Sega 6-button, 8BitDo M30 2.4G. The picture only changes the drawing; the buttons are read the same way.
 
 ![The 8BitDo M30 2.4G picture](imagens/controle-m30.png)
 
-**How to read the LEITURAS line.** The console reads the pad 8 times per frame, toggling one signal of the connector (TH). On a 3-button pad the reads repeat in pairs (`67 13 67 13 67 13 67 13`). On a 6-button pad the **sixth read ends in 0**: that is how the pad identifies itself. The seventh carries X, Y, Z and Mode, and the eighth ends in F (`7B 23 7B 23 7B 20 7D 2F`). If you have a 6-button pad and the sixth read does not end in 0, the console is seeing it as a 3-button pad.
+**How to read the number row.** The console reads the pad 8 times per frame, toggling one signal of the connector (TH). Each read is two digits, one in white and the next in grey. On a 3-button pad the reads repeat in pairs (`67 13 67 13 67 13 67 13`). On a 6-button pad the **sixth read ends in 0**: that is how the pad identifies itself. The seventh carries X, Y, Z and Mode, and the eighth ends in F (`7B 23 7B 23 7B 20 7D 2F`). If you have a 6-button pad and the sixth read does not end in 0, the console is seeing it as a 3-button pad.
 
 The test was made to work with "In-Game Menu" on: it waits a moment after each frame before reading the pad, so the cartridge's own read does not disturb the 6-button pad's count.
 

@@ -1,6 +1,6 @@
 # Manual do MGR Drive OS
 
-**Versão 1.0.0** · [English](MANUAL.en.md) · Um projeto [Maniaco Game Room](https://www.maniacogameroom.com.br/)
+**Versão 1.0.1** · [English](MANUAL.en.md) · Um projeto [Maniaco Game Room](https://www.maniacogameroom.com.br/)
 
 Este manual tem duas partes: o **Gerenciador** (o programa do computador, seções 2 a 8) e o **menu no console** (seções 9 a 12).
 
@@ -295,9 +295,11 @@ Os itens em negrito são do MGR Drive OS; os outros são os do menu oficial, tra
 
 ### Teste de controle
 
-Programa de teste que vem com o MGR Drive OS. Mostra a foto do controle e acende em verde cada botão apertado. Serve para saber se o console está lendo o controle como de **3 ou de 6 botões** (também os sem fio), se algum botão falha e se as duas portas respondem.
+Programa de teste que vem com o MGR Drive OS. Mostra a foto do controle ligado em cada porta e acende em verde cada botão apertado. Serve para saber se o console está lendo o controle como de **3 ou de 6 botões** (também os sem fio), se algum botão falha e se as duas portas respondem.
 
 **Abrir:** Menu principal (C) > Opções > **Teste de controle**, o último item. O teste começa direto. O Gerenciador grava o programa do teste em `MEGA/mgr/teste-controle.md` junto com o menu.
+
+**Vindo da versão 1.0.0:** a foto do segundo controle só acende a partir da 1.0.1. Abra o Gerenciador 1.0.1, leia o cartão, deixe **Instalar ou atualizar o sistema e o menu** marcado, prepare o plano e grave: `MEGA/mgr/teste-controle.md` aparece como **atualizar**. O menu do console não mudou.
 
 **Sair:** use a combinação do **Menu no jogo** (com "Menu no jogo" ligado nas Opções) ou o Reset do console (com "Reset volta ao menu" ligado). O teste passa a ser o "último jogo": START no menu abre o teste de novo.
 
@@ -305,23 +307,26 @@ Programa de teste que vem com o MGR Drive OS. Mostra a foto do controle e acende
 
 ![Controle de 6 botões: esquerda, A e Y apertados](imagens/controle-6-botoes.png)
 
+**Um controle ligado**, em qualquer porta: a foto dele ocupa a tela. **Dois ligados:** as duas fotos ficam lado a lado, a porta 1 à esquerda e a porta 2 à direita, e cada uma acende só os botões do próprio controle. Ligar ou desligar um controle com o teste aberto rearruma a tela sozinho, em menos de um segundo.
+
+![Controle de 6 botões na porta 1 com tudo apertado, e um de 3 botões na porta 2 com B e Start](imagens/controle-6-todos.png)
+
+![Só um controle, ligado na porta 2: direita, B e Z apertados](imagens/controle-porta-2.png)
+
 | Na tela | O que é |
 |---|---|
-| `SEGA 3 BOTOES`, `SEGA 6 BOTOES` ou `8BITDO M30 2.4G` | a foto em uso |
-| `A+B+C 3s:TROCA` | segure A+B+C por 3 segundos para trocar a foto à mão |
+| `SEGA 3 BOTÕES`, `SEGA 6 BOTÕES` ou `8BITDO M30 2.4G` | o modelo da foto em uso |
 | Foto do controle | cada botão apertado acende em verde no lugar dele |
-| `PORTA 1` e `PORTA 2` | o tipo lido naquele instante (`AUSENTE`, `3 BOTOES` ou `6 BOTOES`) e os botões apertados |
-| `LEITURAS` | as 8 leituras brutas da porta 1 em cada quadro, em hexadecimal |
+| `PORTA 1` e `PORTA 2` | o tipo lido naquele instante: `AUSENTE`, `3 BOTÕES` ou `6 BOTÕES` |
+| Linha de botões | direcional, A, B, C, X, Y, Z, `S` (Start) e `M` (Mode); verde é apertado, cinza é solto |
+| Linha de números | as 8 leituras brutas da porta em cada quadro, em hexadecimal |
+| `Segure A+B+C 3s: Troca o Modelo` | segure A+B+C por 3 segundos num controle para trocar a foto dele à mão |
 
-**Os botões nas linhas PORTA** aparecem sempre na mesma ordem, `UDLRABCSXYZM`: cima, baixo, esquerda, direita, A, B, C, Start, X, Y, Z e Mode. Botão apertado mostra a letra; solto, um traço. `--L-A----Y--` quer dizer esquerda, A e Y.
-
-![Controle de 6 botões na porta 1 com tudo apertado, e um de 3 botões na porta 2](imagens/controle-6-todos.png)
-
-**A foto acompanha o controle da porta 1.** Ela passa sozinha para a de 3 ou a de 6 botões quando o tipo lido muda (leva menos de um segundo). Segurando A+B+C por 3 segundos a foto troca à mão, nesta ordem: Sega 3 botões, Sega 6 botões, 8BitDo M30 2.4G. A foto só muda o desenho; a leitura dos botões é a mesma.
+**A foto acompanha o controle.** Ela passa sozinha para a de 3 ou a de 6 botões quando o tipo lido muda (leva menos de um segundo). Segurando A+B+C por 3 segundos a foto daquele controle troca à mão, nesta ordem: Sega 3 botões, Sega 6 botões, 8BitDo M30 2.4G. A foto só muda o desenho; a leitura dos botões é a mesma.
 
 ![Foto do 8BitDo M30 2.4G](imagens/controle-m30.png)
 
-**Como ler a linha LEITURAS.** O console lê o controle 8 vezes por quadro, alternando um sinal do conector (TH). Num controle de 3 botões as leituras se repetem aos pares (`67 13 67 13 67 13 67 13`). Num de 6 botões, a **sexta leitura termina em 0**: é assim que o controle se identifica. A sétima traz X, Y, Z e Mode, e a oitava termina em F (`7B 23 7B 23 7B 20 7D 2F`). Se você está com um controle de 6 botões e a sexta leitura não termina em 0, o console está vendo o controle como de 3 botões.
+**Como ler a linha de números.** O console lê o controle 8 vezes por quadro, alternando um sinal do conector (TH). Cada leitura são dois algarismos, uma em branco e a seguinte em cinza. Num controle de 3 botões as leituras se repetem aos pares (`67 13 67 13 67 13 67 13`). Num de 6 botões, a **sexta leitura termina em 0**: é assim que o controle se identifica. A sétima traz X, Y, Z e Mode, e a oitava termina em F (`7B 23 7B 23 7B 20 7D 2F`). Se você está com um controle de 6 botões e a sexta leitura não termina em 0, o console está vendo o controle como de 3 botões.
 
 O teste foi feito para funcionar com "Menu no jogo" ligado: ele espera um instante depois de cada quadro antes de ler o controle, para a leitura do próprio cartucho não atrapalhar a contagem do controle de 6 botões.
 

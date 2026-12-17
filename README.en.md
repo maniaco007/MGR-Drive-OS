@@ -2,7 +2,7 @@
 
 # MGR Drive OS
 
-**Version 1.0.0** · **[Português](README.md)**
+**Version 1.0.1** · **[Português](README.md)**
 
 A customised menu for the **Mega EverDrive Pro** (Mega Drive / Genesis), in Portuguese and English, with **each game's cover beside the list** (box or cartridge), a game info card, favourites, recents, ready-made cheats and a theme picker, plus **MGR Drive OS · Manager**, a Windows app that prepares the SD card: it checks the card, installs the menu, adds covers and info cards, fetches cheats, writes and verifies the Sega CD BIOS files, converts CD games and creates themes.
 
@@ -23,7 +23,7 @@ A [Maniaco Game Room](https://www.maniacogameroom.com.br/) project.
 - **Ready-made cheats** for Mega Drive, 32X and Sega CD: open the game menu and switch them on.
 - **Themes**: paged list in Options; the theme is applied at once, without leaving the list.
 - **Reorganised Options menu**, in blocks, with **Cover type**, **Themes**, **Language** and **Controller test**.
-- **Controller test** in Options: shows a picture of the controller, lights up every pressed button and tells whether the pad is read as 3 or 6 buttons, on both ports.
+- **Controller test** in Options: shows a picture of the controller on each port (side by side with two pads), lights up every pressed button and tells whether the pad is read as 3 or 6 buttons.
 - **Natural list order**: Road Rash, Road Rash II and Road Rash 3 appear in that order, and 2 comes before 10. No file is renamed.
 - **Long names scroll** on the selected line; the file extension is hidden.
 - Everything the official menu does still works the same: save states, in-game menu, MegaKey, clock, file operations.
