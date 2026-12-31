@@ -1,6 +1,6 @@
 # MGR Drive OS manual
 
-**Version 1.0.1** · [Português](MANUAL.md) · A [Maniaco Game Room](https://www.maniacogameroom.com.br/) project
+**Version 1.0.2** · [Português](MANUAL.md) · A [Maniaco Game Room](https://www.maniacogameroom.com.br/) project
 
 This manual has two parts: the **Manager** (the computer program, sections 2 to 8) and the **menu on the console** (sections 9 to 12).
 
@@ -171,6 +171,8 @@ Collection with the same game twice: if the folder has the game as `.chd` and al
 
 **Fetch cheats** downloads the codes from libretro-database for the **Mega Drive, 32X and Sega CD** games that have none yet and prepares each game's `MEGA/gamedata/<game file>/cheats.txt`. Fetching **does not replace** the `cheats.txt` files already on the card.
 
+Cheat names follow the **program's language** (Language menu) at the time of fetching: in English they are kept as in the source; in Portuguese the most common ones are translated and the others stay in English. If you change the language before writing, click **Fetch cheats** again. To change the language of a `cheats.txt` already on the card, keep a copy, delete the file, read the card again and fetch once more; that game's switched-on cheats and edits are lost.
+
 A big list means hundreds of small files. If the connection fails, the program retries by itself; if it drops for good halfway, the cheats that already arrived stay in the list and a notice says at which game it stopped. Click **Fetch cheats** again to go on: what was already downloaded is not downloaded again.
 
 **Edit cheats…**, in the right-hand panel, opens the 16 cheat slots of the selected game (the cartridge's limit). It works for Mega Drive, 32X and Sega CD.
@@ -299,7 +301,7 @@ A test program that comes with MGR Drive OS. It shows a picture of the controlle
 
 **Open:** Main menu (C) > Options > **Controller test**, the last item. The test starts at once. The Manager writes the test program to `MEGA/mgr/teste-controle.md` together with the menu.
 
-**Coming from version 1.0.0:** the second controller's picture only lights up from 1.0.1 on. Open Manager 1.0.1, read the card, leave **Install or update the system and the menu** ticked, prepare the plan and write: `MEGA/mgr/teste-controle.md` shows up as **update**. The console menu has not changed.
+**Coming from version 1.0.0:** the second controller's picture only lights up from 1.0.1 on. Open Manager 1.0.1 or newer, read the card, leave **Install or update the system and the menu** ticked, prepare the plan and write: `MEGA/mgr/teste-controle.md` shows up as **update**. The console menu has not changed.
 
 **Leave:** use the **In-Game Menu** combination (with "In-Game Menu" on in Options) or the console's Reset (with "Reset To Menu" on). The test becomes the "last game": START in the menu opens the test again.
 

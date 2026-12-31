@@ -2,7 +2,7 @@
 
 # MGR Drive OS
 
-**Version 1.0.1** · **[Português](README.md)**
+**Version 1.0.2** · **[Português](README.md)**
 
 A customised menu for the **Mega EverDrive Pro** (Mega Drive / Genesis), in Portuguese and English, with **each game's cover beside the list** (box or cartridge), a game info card, favourites, recents, ready-made cheats and a theme picker, plus **MGR Drive OS · Manager**, a Windows app that prepares the SD card: it checks the card, installs the menu, adds covers and info cards, fetches cheats, writes and verifies the Sega CD BIOS files, converts CD games and creates themes.
 
@@ -81,7 +81,7 @@ The full walkthrough, with every screen, is in the **[manual](MANUAL.en.md)**.
 - **Favourites**: up to 21; the 22nd drops the oldest. The Favourites and Recents lists are text only.
 - Folders with more than 2,560 items keep the cartridge's original order.
 - Themes with their own upper-case font show accented letters squashed.
-- Cheat descriptions have no accents.
+- Cheat descriptions have no accents. They follow the program's language; in Portuguese only the most common ones are translated.
 
 ## Credits and licence
 

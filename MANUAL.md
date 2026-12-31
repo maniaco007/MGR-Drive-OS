@@ -1,6 +1,6 @@
 # Manual do MGR Drive OS
 
-**Versão 1.0.1** · [English](MANUAL.en.md) · Um projeto [Maniaco Game Room](https://www.maniacogameroom.com.br/)
+**Versão 1.0.2** · [English](MANUAL.en.md) · Um projeto [Maniaco Game Room](https://www.maniacogameroom.com.br/)
 
 Este manual tem duas partes: o **Gerenciador** (o programa do computador, seções 2 a 8) e o **menu no console** (seções 9 a 12).
 
@@ -169,7 +169,9 @@ Coleção com o mesmo jogo duas vezes: se a pasta traz o jogo em `.chd` e també
 
 ## 6. Cheats
 
-**Buscar cheats** baixa os códigos do libretro-database para os jogos de **Mega Drive, 32X e Sega CD** que ainda não têm, traduz os nomes mais comuns e prepara o arquivo `MEGA/gamedata/<arquivo do jogo>/cheats.txt` de cada um. A busca **não troca** os `cheats.txt` que já estão no cartão.
+**Buscar cheats** baixa os códigos do libretro-database para os jogos de **Mega Drive, 32X e Sega CD** que ainda não têm e prepara o arquivo `MEGA/gamedata/<arquivo do jogo>/cheats.txt` de cada um. A busca **não troca** os `cheats.txt` que já estão no cartão.
+
+Os nomes dos cheats seguem o **idioma do programa** (menu Idioma) na hora da busca: em português, os mais comuns são traduzidos e os outros ficam em inglês, como na fonte; em inglês, todos ficam como na fonte. Se você mudar o idioma antes de gravar, clique em **Buscar cheats** de novo. Para trocar o idioma de um `cheats.txt` que já está no cartão, guarde uma cópia, apague o arquivo, leia o cartão de novo e busque outra vez; os cheats ligados e as edições daquele jogo se perdem.
 
 Numa lista grande são centenas de arquivos pequenos. Se a conexão falhar, o programa tenta de novo sozinho; se cair de vez no meio, os cheats que já vieram ficam na lista e um aviso diz em que jogo parou. Clique em **Buscar cheats** de novo para continuar: o que já foi baixado não é baixado outra vez.
 
@@ -299,7 +301,7 @@ Programa de teste que vem com o MGR Drive OS. Mostra a foto do controle ligado e
 
 **Abrir:** Menu principal (C) > Opções > **Teste de controle**, o último item. O teste começa direto. O Gerenciador grava o programa do teste em `MEGA/mgr/teste-controle.md` junto com o menu.
 
-**Vindo da versão 1.0.0:** a foto do segundo controle só acende a partir da 1.0.1. Abra o Gerenciador 1.0.1, leia o cartão, deixe **Instalar ou atualizar o sistema e o menu** marcado, prepare o plano e grave: `MEGA/mgr/teste-controle.md` aparece como **atualizar**. O menu do console não mudou.
+**Vindo da versão 1.0.0:** a foto do segundo controle só acende a partir da 1.0.1. Abra o Gerenciador 1.0.1 ou mais novo, leia o cartão, deixe **Instalar ou atualizar o sistema e o menu** marcado, prepare o plano e grave: `MEGA/mgr/teste-controle.md` aparece como **atualizar**. O menu do console não mudou.
 
 **Sair:** use a combinação do **Menu no jogo** (com "Menu no jogo" ligado nas Opções) ou o Reset do console (com "Reset volta ao menu" ligado). O teste passa a ser o "último jogo": START no menu abre o teste de novo.
 
