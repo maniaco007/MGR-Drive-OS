@@ -278,10 +278,10 @@ With the Sega CD game running, **hold Down + A + B + C on controller 1 for almos
 
 - It is like pressing Reset: **save in the game first**, because anything unsaved is lost.
 - Works with 3 and 6-button pads, wired or wireless. Start was left out because it switches some wireless pads off.
-- The BIOS files on the card are the same as ever. The menu adds the shortcut to the copy it loads for the game; the file on the card does not change.
-- When opening a CD game, the menu now also clears what the previous game left switched on in the console, which could stop the next one at the BIOS screen or on a black screen.
+- **No need to change your BIOS files**: the ones on the card are left untouched.
+- Opening one CD game after another is safer: before, the next one could stop at the BIOS screen or on a black screen.
 
-**When it does not respond:** while the game has the video interrupt switched off (some movies), wait for that part to end. **MD+** and **CD 32X** games do not have the shortcut. In those cases use the console's Reset with "Reset To Menu" on.
+**When it does not respond:** during some parts of a game, such as certain movies, wait for that part to end. **MD+** and **CD 32X** games do not have the shortcut. In those cases use the console's Reset with "Reset To Menu" on.
 
 **Coming from an earlier version:** open Manager 1.1.0, read the card, leave **Install or update the system and the menu** ticked, prepare the plan and write. Just opening the new Manager does not change the card.
 

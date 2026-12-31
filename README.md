@@ -87,7 +87,7 @@ O passo a passo completo, com todas as telas, está no **[manual](MANUAL.md)**.
 
 - **SG-1000**: o cartucho abre o arquivo, mas a tela fica preta, também com o menu oficial. Fora do projeto.
 - **Cheats em Master System e NES**: o cartucho não aplica. Só Mega Drive, 32X e Sega CD.
-- **Voltar ao menu no Sega CD**: o atalho sai direto para o menu do cartucho; não há menu no jogo nem save state em CD. Ele não responde nos trechos em que o jogo desliga a interrupção de vídeo (alguns filmes), nem em jogos MD+ e de CD com 32X. Nesses casos use o Reset do console com "Reset volta ao menu" ligado nas Opções.
+- **Voltar ao menu no Sega CD**: o atalho sai direto para o menu do cartucho; não há menu no jogo nem save state em CD. Ele não responde em alguns trechos do jogo, como certos filmes, nem em jogos MD+ e de CD com 32X. Nesses casos use o Reset do console com "Reset volta ao menu" ligado nas Opções.
 - **Voltar ao menu no 32X** pelo mesmo atalho: em desenvolvimento, ainda não funciona.
 - **NES e 32X** têm ficha e, quando o banco tem a imagem, capa; nem todo jogo tem imagem no banco.
 - **Favoritos**: até 21; o 22º tira o mais antigo. As listas de Favoritos e Recentes são só de texto.

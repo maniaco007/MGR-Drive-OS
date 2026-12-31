@@ -87,7 +87,7 @@ The full walkthrough, with every screen, is in the **[manual](MANUAL.en.md)**.
 
 - **SG-1000**: the cartridge opens the file, but the screen stays black, with the official menu too. Out of the project.
 - **Cheats on Master System and NES**: the cartridge does not apply them. Mega Drive, 32X and Sega CD only.
-- **Returning to the menu on Sega CD**: the shortcut goes straight to the cartridge menu; there is no in-game menu and no save state on CD. It does not respond while the game has the video interrupt switched off (some movies), nor in MD+ and CD 32X games. In those cases use the console's Reset with "Reset To Menu" on in Options.
+- **Returning to the menu on Sega CD**: the shortcut goes straight to the cartridge menu; there is no in-game menu and no save state on CD. It does not respond during some parts of a game, such as certain movies, nor in MD+ and CD 32X games. In those cases use the console's Reset with "Reset To Menu" on in Options.
 - **Returning to the menu on 32X** with the same shortcut: in development, not working yet.
 - **NES and 32X** get an info card and, when the database has the image, a cover; not every game has an image in the database.
 - **Favourites**: up to 21; the 22nd drops the oldest. The Favourites and Recents lists are text only.

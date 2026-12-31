@@ -278,10 +278,10 @@ Com o jogo de Sega CD rodando, **segure Baixo + A + B + C no controle 1 por quas
 
 - É como apertar o Reset: **salve no jogo antes**, porque o que não foi salvo se perde.
 - Vale para controle de 3 e de 6 botões, com ou sem fio. O Start ficou de fora porque desliga alguns controles sem fio.
-- As BIOS do cartão são as mesmas de sempre. O menu acrescenta o atalho na cópia que carrega para o jogo; o arquivo no cartão não muda.
-- Ao abrir um jogo de CD, o menu agora também limpa o que o jogo anterior deixou ligado no console, o que podia parar o seguinte na tela da BIOS ou em tela preta.
+- **Não precisa trocar as BIOS**: os arquivos delas no cartão não mudam.
+- Abrir um jogo de CD depois de outro ficou mais seguro: antes, o seguinte podia parar na tela da BIOS ou em tela preta.
 
-**Quando não responde:** nos trechos em que o jogo desliga a interrupção de vídeo (alguns filmes), espere o trecho acabar. Jogos **MD+** e de **CD com 32X** não têm o atalho. Nesses casos use o Reset do console com "Reset volta ao menu" ligado.
+**Quando não responde:** em alguns trechos do jogo, como certos filmes, espere o trecho acabar. Jogos **MD+** e de **CD com 32X** não têm o atalho. Nesses casos use o Reset do console com "Reset volta ao menu" ligado.
 
 **Vindo de uma versão anterior:** abra o Gerenciador 1.1.0, leia o cartão, deixe **Instalar ou atualizar o sistema e o menu** marcado, prepare o plano e grave. Só abrir o Gerenciador novo não muda o cartão.
 
