@@ -2,13 +2,23 @@
 
 # MGR Drive OS
 
-**Versão 1.0.2** · **[English](README.en.md)**
+**Versão 1.1.0** · **[English](README.en.md)**
 
 Menu personalizado para o **Mega EverDrive Pro** (Mega Drive / Genesis), em português e inglês, com a **capa de cada jogo ao lado da lista** (caixa ou cartucho), ficha do jogo, favoritos, recentes, cheats prontos e seletor de temas, e o **MGR Drive OS · Gerenciador**, aplicativo para Windows que prepara o cartão SD: confere o cartão, instala o menu, põe as capas e as fichas, busca os cheats, grava e confere as BIOS do Sega CD, converte jogos de CD e cria temas.
 
 Um projeto [Maniaco Game Room](https://www.maniacogameroom.com.br/).
 
 > **Leia antes:** o MGR Drive OS **não é um firmware novo**. É o menu oficial do cartucho (versão **v26.1206** da Krikzz, arquivo `MEGA/megaos.dat`) com uma rotina nossa encaixada, os textos traduzidos e arquivos extras lidos do cartão SD. Foi testado em **um** Mega EverDrive Pro com o firmware **v26.1206**; atualize o cartucho para essa versão antes de usar. Nada é gravado na memória do cartucho: tudo fica no **cartão SD**, e o Gerenciador guarda backup de cada arquivo que troca. **Faça uma cópia do cartão antes.**
+
+## Novo na 1.1.0: volte ao menu de dentro dos jogos de Sega CD
+
+O menu oficial não tem atalho no controle para sair de um jogo de Sega CD: era preciso apertar o Reset do console. No MGR Drive OS agora basta **segurar Baixo + A + B + C no controle 1 por quase um segundo**, e o console volta ao menu do cartucho.
+
+- Vale para controle de **3 e de 6 botões**, com ou sem fio, e não usa o Start (que desliga alguns controles sem fio).
+- **Não precisa trocar as BIOS**: o arquivo delas no cartão não muda.
+- Testado no console e, em emulador, na abertura de **76 discos** de Sega CD.
+
+**Em desenvolvimento:** o mesmo atalho para os jogos de **32X**. Ainda não está nesta versão.
 
 ![Raiz com Favoritos, Recentes e as pastas dos consoles](imagens/menu-raiz.png)
 
@@ -20,10 +30,11 @@ Um projeto [Maniaco Game Room](https://www.maniacogameroom.com.br/).
 - **Favoritos** (21) e **Recentes**, fixos no topo da raiz, cada um com o seu ícone.
 - **Pastas dos consoles** com a foto do console e a quantidade de jogos.
 - **Sega CD / Mega-CD**: capa da caixa e do disco, tanto na pasta do jogo quanto no arquivo `.cue`; Favoritar também funciona em jogo de CD.
+- **Voltar ao menu de dentro do jogo de Sega CD**: segure **Baixo + A + B + C** no controle 1.
 - **Cheats prontos** para Mega Drive, 32X e Sega CD: é só abrir o menu do jogo e ligar.
 - **Temas**: lista paginada nas Opções; o tema é aplicado na hora, sem sair da lista.
 - **Menu Opções reorganizado** em blocos, com **Tipo de capa**, **Temas**, **Idioma** e **Teste de controle**.
-- **Teste de controle** nas Opções: mostra a foto do controle de cada porta (as duas lado a lado com dois controles), acende cada botão apertado e diz se ele é lido como de 3 ou de 6 botões.
+- **Teste de controle** nas Opções: mostra o controle de cada porta (os dois lado a lado), com desenho novo feito das fotos dos verdadeiros, acende cada botão apertado e diz se ele é lido como de 3 ou de 6 botões.
 - **Ordem natural na lista**: Road Rash, Road Rash II e Road Rash 3 aparecem nessa ordem, e o 2 vem antes do 10. Nenhum arquivo é renomeado.
 - **Nome comprido rola** na linha selecionada; a extensão do arquivo não aparece.
 - Tudo o que o menu oficial faz continua igual: save state, menu no jogo, MegaKey, relógio, operações de arquivo.
@@ -76,7 +87,8 @@ O passo a passo completo, com todas as telas, está no **[manual](MANUAL.md)**.
 
 - **SG-1000**: o cartucho abre o arquivo, mas a tela fica preta, também com o menu oficial. Fora do projeto.
 - **Cheats em Master System e NES**: o cartucho não aplica. Só Mega Drive, 32X e Sega CD.
-- **Menu no jogo em Sega CD**: o cartucho não tem. Para voltar ao menu use o Reset do console com "Reset volta ao menu" ligado nas Opções.
+- **Voltar ao menu no Sega CD**: o atalho sai direto para o menu do cartucho; não há menu no jogo nem save state em CD. Ele não responde nos trechos em que o jogo desliga a interrupção de vídeo (alguns filmes), nem em jogos MD+ e de CD com 32X. Nesses casos use o Reset do console com "Reset volta ao menu" ligado nas Opções.
+- **Voltar ao menu no 32X** pelo mesmo atalho: em desenvolvimento, ainda não funciona.
 - **NES e 32X** têm ficha e, quando o banco tem a imagem, capa; nem todo jogo tem imagem no banco.
 - **Favoritos**: até 21; o 22º tira o mais antigo. As listas de Favoritos e Recentes são só de texto.
 - Pastas com mais de 2.560 itens ficam na ordem original do cartucho.

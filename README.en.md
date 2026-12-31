@@ -2,13 +2,23 @@
 
 # MGR Drive OS
 
-**Version 1.0.2** · **[Português](README.md)**
+**Version 1.1.0** · **[Português](README.md)**
 
 A customised menu for the **Mega EverDrive Pro** (Mega Drive / Genesis), in Portuguese and English, with **each game's cover beside the list** (box or cartridge), a game info card, favourites, recents, ready-made cheats and a theme picker, plus **MGR Drive OS · Manager**, a Windows app that prepares the SD card: it checks the card, installs the menu, adds covers and info cards, fetches cheats, writes and verifies the Sega CD BIOS files, converts CD games and creates themes.
 
 A [Maniaco Game Room](https://www.maniacogameroom.com.br/) project.
 
 > **Read first:** MGR Drive OS is **not a new firmware**. It is the cartridge's official menu (Krikzz **v26.1206**, file `MEGA/megaos.dat`) with our routine fitted in, translated texts and extra files read from the SD card. It was tested on **one** Mega EverDrive Pro running firmware **v26.1206**; update the cartridge to that version before using it. Nothing is written to the cartridge's memory: everything lives on the **SD card**, and the Manager keeps a backup of every file it replaces. **Make a copy of your card first.**
+
+## New in 1.1.0: return to the menu from inside Sega CD games
+
+The official menu has no controller shortcut to leave a Sega CD game: you had to press the console's Reset. With MGR Drive OS you now just **hold Down + A + B + C on controller 1 for almost a second** and the console goes back to the cartridge menu.
+
+- Works with **3 and 6-button** pads, wired or wireless, and does not use Start (which switches some wireless pads off).
+- **No need to change your BIOS files**: the ones on the card are left untouched.
+- Tested on the console and, in an emulator, on the opening of **76 Sega CD discs**.
+
+**In development:** the same shortcut for **32X** games. It is not in this version yet.
 
 ![Root with Favourites, Recents and the console folders](imagens/menu-raiz.png)
 
@@ -20,10 +30,11 @@ A [Maniaco Game Room](https://www.maniacogameroom.com.br/) project.
 - **Favourites** (21) and **Recents**, pinned at the top of the root, each with its own icon.
 - **Console folders** with a picture of the console and the number of games.
 - **Sega CD / Mega-CD**: box and disc covers, both for the game folder and for the `.cue` file; Favourite also works for CD games.
+- **Return to the menu from inside a Sega CD game**: hold **Down + A + B + C** on controller 1.
 - **Ready-made cheats** for Mega Drive, 32X and Sega CD: open the game menu and switch them on.
 - **Themes**: paged list in Options; the theme is applied at once, without leaving the list.
 - **Reorganised Options menu**, in blocks, with **Cover type**, **Themes**, **Language** and **Controller test**.
-- **Controller test** in Options: shows a picture of the controller on each port (side by side with two pads), lights up every pressed button and tells whether the pad is read as 3 or 6 buttons.
+- **Controller test** in Options: shows the controller on each port (side by side with two pads), with new artwork made from photos of the real ones, lights up every pressed button and tells whether the pad is read as 3 or 6 buttons.
 - **Natural list order**: Road Rash, Road Rash II and Road Rash 3 appear in that order, and 2 comes before 10. No file is renamed.
 - **Long names scroll** on the selected line; the file extension is hidden.
 - Everything the official menu does still works the same: save states, in-game menu, MegaKey, clock, file operations.
@@ -76,7 +87,8 @@ The full walkthrough, with every screen, is in the **[manual](MANUAL.en.md)**.
 
 - **SG-1000**: the cartridge opens the file, but the screen stays black, with the official menu too. Out of the project.
 - **Cheats on Master System and NES**: the cartridge does not apply them. Mega Drive, 32X and Sega CD only.
-- **In-game menu on Sega CD**: the cartridge has none. To return to the menu use the console's Reset with "Reset to menu" on in Options.
+- **Returning to the menu on Sega CD**: the shortcut goes straight to the cartridge menu; there is no in-game menu and no save state on CD. It does not respond while the game has the video interrupt switched off (some movies), nor in MD+ and CD 32X games. In those cases use the console's Reset with "Reset To Menu" on in Options.
+- **Returning to the menu on 32X** with the same shortcut: in development, not working yet.
 - **NES and 32X** get an info card and, when the database has the image, a cover; not every game has an image in the database.
 - **Favourites**: up to 21; the 22nd drops the oldest. The Favourites and Recents lists are text only.
 - Folders with more than 2,560 items keep the cartridge's original order.

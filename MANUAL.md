@@ -1,6 +1,6 @@
 # Manual do MGR Drive OS
 
-**Versão 1.0.2** · [English](MANUAL.en.md) · Um projeto [Maniaco Game Room](https://www.maniacogameroom.com.br/)
+**Versão 1.1.0** · [English](MANUAL.en.md) · Um projeto [Maniaco Game Room](https://www.maniacogameroom.com.br/)
 
 Este manual tem duas partes: o **Gerenciador** (o programa do computador, seções 2 a 8) e o **menu no console** (seções 9 a 12).
 
@@ -272,6 +272,21 @@ A pasta de um jogo de CD mostra a capa da caixa ou do disco, e o arquivo `.cue` 
 
 ![Jogo de Sega CD no menu](imagens/menu-sega-cd.png)
 
+#### Voltar ao menu de dentro do jogo (novo na 1.1.0)
+
+Com o jogo de Sega CD rodando, **segure Baixo + A + B + C no controle 1 por quase um segundo** e solte. O console volta ao menu do cartucho, e dali você abre outro jogo, de CD ou de cartucho.
+
+- É como apertar o Reset: **salve no jogo antes**, porque o que não foi salvo se perde.
+- Vale para controle de 3 e de 6 botões, com ou sem fio. O Start ficou de fora porque desliga alguns controles sem fio.
+- As BIOS do cartão são as mesmas de sempre. O menu acrescenta o atalho na cópia que carrega para o jogo; o arquivo no cartão não muda.
+- Ao abrir um jogo de CD, o menu agora também limpa o que o jogo anterior deixou ligado no console, o que podia parar o seguinte na tela da BIOS ou em tela preta.
+
+**Quando não responde:** nos trechos em que o jogo desliga a interrupção de vídeo (alguns filmes), espere o trecho acabar. Jogos **MD+** e de **CD com 32X** não têm o atalho. Nesses casos use o Reset do console com "Reset volta ao menu" ligado.
+
+**Vindo de uma versão anterior:** abra o Gerenciador 1.1.0, leia o cartão, deixe **Instalar ou atualizar o sistema e o menu** marcado, prepare o plano e grave. Só abrir o Gerenciador novo não muda o cartão.
+
+**Jogos de 32X:** o mesmo atalho está em desenvolvimento e ainda não funciona nesta versão.
+
 ### Menu do jogo (A sobre um jogo)
 
 Iniciar jogo, Cheats, Dados do jogo, Info da ROM, Configurar, **Favoritar / Desfavoritar** e Operações. Em jogo de Sega CD aparecem **Abrir pasta** e **Favoritar**. Aberto pela lista de Favoritos, o mesmo menu serve para desfavoritar.
@@ -297,11 +312,11 @@ Os itens em negrito são do MGR Drive OS; os outros são os do menu oficial, tra
 
 ### Teste de controle
 
-Programa de teste que vem com o MGR Drive OS. Mostra a foto do controle ligado em cada porta e acende em verde cada botão apertado. Serve para saber se o console está lendo o controle como de **3 ou de 6 botões** (também os sem fio), se algum botão falha e se as duas portas respondem.
+Programa de teste que vem com o MGR Drive OS. Mostra o controle ligado em cada porta, desenhado a partir das fotos dos verdadeiros, e acende em azul cada botão apertado. Serve para saber se o console está lendo o controle como de **3 ou de 6 botões** (também os sem fio), se algum botão falha e se as duas portas respondem.
 
 **Abrir:** Menu principal (C) > Opções > **Teste de controle**, o último item. O teste começa direto. O Gerenciador grava o programa do teste em `MEGA/mgr/teste-controle.md` junto com o menu.
 
-**Vindo da versão 1.0.0:** a foto do segundo controle só acende a partir da 1.0.1. Abra o Gerenciador 1.0.1 ou mais novo, leia o cartão, deixe **Instalar ou atualizar o sistema e o menu** marcado, prepare o plano e grave: `MEGA/mgr/teste-controle.md` aparece como **atualizar**. O menu do console não mudou.
+**Vindo de uma versão anterior:** o desenho novo é da 1.1.0. Abra o Gerenciador 1.1.0, leia o cartão, deixe **Instalar ou atualizar o sistema e o menu** marcado, prepare o plano e grave: `MEGA/mgr/teste-controle.md` aparece como **atualizar**.
 
 **Sair:** use a combinação do **Menu no jogo** (com "Menu no jogo" ligado nas Opções) ou o Reset do console (com "Reset volta ao menu" ligado). O teste passa a ser o "último jogo": START no menu abre o teste de novo.
 
@@ -309,7 +324,7 @@ Programa de teste que vem com o MGR Drive OS. Mostra a foto do controle ligado e
 
 ![Controle de 6 botões: esquerda, A e Y apertados](imagens/controle-6-botoes.png)
 
-**Um controle ligado**, em qualquer porta: a foto dele ocupa a tela. **Dois ligados:** as duas fotos ficam lado a lado, a porta 1 à esquerda e a porta 2 à direita, e cada uma acende só os botões do próprio controle. Ligar ou desligar um controle com o teste aberto rearruma a tela sozinho, em menos de um segundo.
+**Um controle ligado**, em qualquer porta: o desenho dele ocupa a tela. **Dois ligados:** os dois ficam lado a lado, a porta 1 à esquerda e a porta 2 à direita, e cada um acende só os próprios botões. **Nenhum:** o desenho fica apagado. Ligar ou desligar um controle com o teste aberto rearruma a tela sozinho, em menos de um segundo.
 
 ![Controle de 6 botões na porta 1 com tudo apertado, e um de 3 botões na porta 2 com B e Start](imagens/controle-6-todos.png)
 
@@ -317,16 +332,16 @@ Programa de teste que vem com o MGR Drive OS. Mostra a foto do controle ligado e
 
 | Na tela | O que é |
 |---|---|
-| `SEGA 3 BOTÕES`, `SEGA 6 BOTÕES` ou `8BITDO M30 2.4G` | o modelo da foto em uso |
-| Foto do controle | cada botão apertado acende em verde no lugar dele |
-| `PORTA 1` e `PORTA 2` | o tipo lido naquele instante: `AUSENTE`, `3 BOTÕES` ou `6 BOTÕES` |
-| Linha de botões | direcional, A, B, C, X, Y, Z, `S` (Start) e `M` (Mode); verde é apertado, cinza é solto |
+| `1` e `2`, no alto | as portas, com o tipo lido naquele instante: `Vazia`, `3 botões` ou `6 botões` |
+| `Sega` ou `8BitDo M30` | o modelo do desenho em uso naquela porta |
+| Desenho do controle | cada botão apertado fica azul, brilha e afunda no lugar dele |
+| Linha de botões | direcional, A, B, C, X, Y, Z, `S` (Start) e `M` (Mode); azul é apertado, cinza é solto |
 | Linha de números | as 8 leituras brutas da porta em cada quadro, em hexadecimal |
-| `Segure A+B+C 3s: Troca o Modelo` | segure A+B+C por 3 segundos num controle para trocar a foto dele à mão |
+| `Segure A+B+C por 3 segundos para trocar o modelo` | troca à mão o desenho daquele controle |
 
-**A foto acompanha o controle.** Ela passa sozinha para a de 3 ou a de 6 botões quando o tipo lido muda (leva menos de um segundo). Segurando A+B+C por 3 segundos a foto daquele controle troca à mão, nesta ordem: Sega 3 botões, Sega 6 botões, 8BitDo M30 2.4G. A foto só muda o desenho; a leitura dos botões é a mesma.
+**O desenho acompanha o controle.** Ele passa sozinho para o de 3 ou o de 6 botões quando o tipo lido muda (leva menos de um segundo). Segurando A+B+C por 3 segundos o desenho daquele controle troca à mão, nesta ordem: Sega 3 botões, Sega 6 botões, 8BitDo M30. Só a imagem muda; a leitura dos botões é a mesma.
 
-![Foto do 8BitDo M30 2.4G](imagens/controle-m30.png)
+![Desenho do 8BitDo M30: baixo, C, X e Mode apertados](imagens/controle-m30.png)
 
 **Como ler a linha de números.** O console lê o controle 8 vezes por quadro, alternando um sinal do conector (TH). Cada leitura são dois algarismos, uma em branco e a seguinte em cinza. Num controle de 3 botões as leituras se repetem aos pares (`67 13 67 13 67 13 67 13`). Num de 6 botões, a **sexta leitura termina em 0**: é assim que o controle se identifica. A sétima traz X, Y, Z e Mode, e a oitava termina em F (`7B 23 7B 23 7B 20 7D 2F`). Se você está com um controle de 6 botões e a sexta leitura não termina em 0, o console está vendo o controle como de 3 botões.
 
@@ -354,7 +369,8 @@ A pasta `MEGA/mgr` pode ficar: o menu oficial não a usa. Seus saves e jogos nã
 | Capa de outro jogo | Use **Escolher outra…** e procure pelo nome certo. |
 | Tela preta em jogo de SG-1000 | O cartucho não é compatível com SG-1000, também no menu oficial. |
 | Cheat não funciona em Master System ou NES | O cartucho não aplica cheats nesses sistemas. |
-| Não consigo abrir o menu durante um jogo de Sega CD | O cartucho não tem menu no jogo para CD. Use o Reset do console com "Reset volta ao menu" ligado. |
+| Não consigo sair de um jogo de Sega CD pelo controle | Segure **Baixo + A + B + C** no controle 1 por quase um segundo (seção 9, Sega CD). O menu do cartão precisa ser o da 1.1.0. Em alguns filmes e em jogos MD+ e de CD com 32X o atalho não responde: use o Reset do console com "Reset volta ao menu" ligado. |
+| O atalho Baixo + A + B + C não funciona no 32X | Ainda não existe para 32X; está em desenvolvimento. Use o Reset do console com "Reset volta ao menu" ligado. |
 | Quero desfazer uma gravação | Os arquivos trocados estão na pasta de backups (seção 8). |
 | O Windows bloqueia o programa | É o SmartScreen: "Mais informações" > "Executar assim mesmo". Confira o SHA-256 do arquivo com o `SHA256.txt` da release. |
 

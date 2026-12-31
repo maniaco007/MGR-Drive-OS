@@ -1,6 +1,6 @@
 # MGR Drive OS manual
 
-**Version 1.0.2** · [Português](MANUAL.md) · A [Maniaco Game Room](https://www.maniacogameroom.com.br/) project
+**Version 1.1.0** · [Português](MANUAL.md) · A [Maniaco Game Room](https://www.maniacogameroom.com.br/) project
 
 This manual has two parts: the **Manager** (the computer program, sections 2 to 8) and the **menu on the console** (sections 9 to 12).
 
@@ -272,6 +272,21 @@ A CD game's folder shows the box or the disc cover, and so does the `.cue` file 
 
 ![Sega CD game in the menu](imagens/menu-sega-cd.png)
 
+#### Returning to the menu from inside the game (new in 1.1.0)
+
+With the Sega CD game running, **hold Down + A + B + C on controller 1 for almost a second** and let go. The console goes back to the cartridge menu, and from there you can open another game, CD or cartridge.
+
+- It is like pressing Reset: **save in the game first**, because anything unsaved is lost.
+- Works with 3 and 6-button pads, wired or wireless. Start was left out because it switches some wireless pads off.
+- The BIOS files on the card are the same as ever. The menu adds the shortcut to the copy it loads for the game; the file on the card does not change.
+- When opening a CD game, the menu now also clears what the previous game left switched on in the console, which could stop the next one at the BIOS screen or on a black screen.
+
+**When it does not respond:** while the game has the video interrupt switched off (some movies), wait for that part to end. **MD+** and **CD 32X** games do not have the shortcut. In those cases use the console's Reset with "Reset To Menu" on.
+
+**Coming from an earlier version:** open Manager 1.1.0, read the card, leave **Install or update the system and the menu** ticked, prepare the plan and write. Just opening the new Manager does not change the card.
+
+**32X games:** the same shortcut is in development and does not work in this version yet.
+
 ### Game menu (A on a game)
 
 Start Game, Cheats, Game Data, Rom Info, Configure, **Add favorite / Del favorite** and File Ops. On a Sega CD game you get **Open Folder** and **Add favorite**. Opened from the Favourites list, the same menu is used to remove a favourite.
@@ -297,11 +312,11 @@ The items in bold belong to MGR Drive OS; the others are the official menu's.
 
 ### Controller test
 
-A test program that comes with MGR Drive OS. It shows a picture of the controller on each port and lights up in green every pressed button. It tells whether the console is reading the pad as **3 or 6 buttons** (wireless ones included), whether a button fails and whether both ports answer.
+A test program that comes with MGR Drive OS. It shows the controller on each port, drawn from photos of the real ones, and lights up in blue every pressed button. It tells whether the console is reading the pad as **3 or 6 buttons** (wireless ones included), whether a button fails and whether both ports answer.
 
 **Open:** Main menu (C) > Options > **Controller test**, the last item. The test starts at once. The Manager writes the test program to `MEGA/mgr/teste-controle.md` together with the menu.
 
-**Coming from version 1.0.0:** the second controller's picture only lights up from 1.0.1 on. Open Manager 1.0.1 or newer, read the card, leave **Install or update the system and the menu** ticked, prepare the plan and write: `MEGA/mgr/teste-controle.md` shows up as **update**. The console menu has not changed.
+**Coming from an earlier version:** the new artwork belongs to 1.1.0. Open Manager 1.1.0, read the card, leave **Install or update the system and the menu** ticked, prepare the plan and write: `MEGA/mgr/teste-controle.md` shows up as **update**.
 
 **Leave:** use the **In-Game Menu** combination (with "In-Game Menu" on in Options) or the console's Reset (with "Reset To Menu" on). The test becomes the "last game": START in the menu opens the test again.
 
@@ -309,26 +324,26 @@ A test program that comes with MGR Drive OS. It shows a picture of the controlle
 
 ![6-button pad: left, A and Y pressed](imagens/controle-6-botoes.png)
 
-**One pad connected**, on either port: its picture fills the screen. **Two pads:** both pictures sit side by side, port 1 on the left and port 2 on the right, and each one lights up only its own pad's buttons. Plugging or unplugging a pad while the test is open rearranges the screen by itself, in under a second.
+**One pad connected**, on either port: its drawing fills the screen. **Two pads:** both sit side by side, port 1 on the left and port 2 on the right, and each one lights up only its own buttons. **None:** the drawing goes dim. Plugging or unplugging a pad while the test is open rearranges the screen by itself, in under a second.
 
 ![6-button pad on port 1 with everything pressed, and a 3-button pad on port 2 with B and Start](imagens/controle-6-todos.png)
 
 ![A single pad, on port 2: right, B and Z pressed](imagens/controle-porta-2.png)
 
-The test's own text is in Portuguese in both menu languages: `PORTA` = port, `AUSENTE` = none, `BOTÕES` = buttons, `Segure A+B+C 3s: Troca o Modelo` = hold A+B+C for 3 s: switches the model.
+The test's own text is in Portuguese in both menu languages: `Vazia` = empty port, `botões` = buttons, `Segure A+B+C por 3 segundos para trocar o modelo` = hold A+B+C for 3 seconds to switch the model.
 
 | On screen | What it is |
 |---|---|
-| `SEGA 3 BOTÕES`, `SEGA 6 BOTÕES` or `8BITDO M30 2.4G` | the model of the picture in use |
-| Controller picture | every pressed button lights up in green in its place |
-| `PORTA 1` and `PORTA 2` | the type read right now: `AUSENTE`, `3 BOTÕES` or `6 BOTÕES` |
-| Button row | D-pad, A, B, C, X, Y, Z, `S` (Start) and `M` (Mode); green is pressed, grey is released |
+| `1` and `2`, at the top | the ports, with the type read right now: `Vazia` (none), `3 botões` or `6 botões` |
+| `Sega` or `8BitDo M30` | the model of the drawing in use on that port |
+| Controller drawing | every pressed button turns blue, glows and sinks in its place |
+| Button row | D-pad, A, B, C, X, Y, Z, `S` (Start) and `M` (Mode); blue is pressed, grey is released |
 | Number row | the port's 8 raw reads in each frame, in hexadecimal |
-| `Segure A+B+C 3s: Troca o Modelo` | hold A+B+C for 3 seconds on a pad to switch its picture by hand |
+| `Segure A+B+C por 3 segundos para trocar o modelo` | switches that pad's drawing by hand |
 
-**The picture follows the pad.** It switches by itself to the 3-button or the 6-button one when the type read changes (in under a second). Holding A+B+C for 3 seconds switches that pad's picture by hand, in this order: Sega 3-button, Sega 6-button, 8BitDo M30 2.4G. The picture only changes the drawing; the buttons are read the same way.
+**The drawing follows the pad.** It switches by itself to the 3-button or the 6-button one when the type read changes (in under a second). Holding A+B+C for 3 seconds switches that pad's drawing by hand, in this order: Sega 3-button, Sega 6-button, 8BitDo M30. Only the image changes; the buttons are read the same way.
 
-![The 8BitDo M30 2.4G picture](imagens/controle-m30.png)
+![The 8BitDo M30 drawing: down, C, X and Mode pressed](imagens/controle-m30.png)
 
 **How to read the number row.** The console reads the pad 8 times per frame, toggling one signal of the connector (TH). Each read is two digits, one in white and the next in grey. On a 3-button pad the reads repeat in pairs (`67 13 67 13 67 13 67 13`). On a 6-button pad the **sixth read ends in 0**: that is how the pad identifies itself. The seventh carries X, Y, Z and Mode, and the eighth ends in F (`7B 23 7B 23 7B 20 7D 2F`). If you have a 6-button pad and the sixth read does not end in 0, the console is seeing it as a 3-button pad.
 
@@ -354,7 +369,8 @@ The `MEGA/mgr` folder can stay: the official menu does not use it. Your saves an
 | Another game's cover | Use **Choose another…** and search for the right name. |
 | Black screen on an SG-1000 game | The cartridge is not compatible with SG-1000, with the official menu too. |
 | A cheat does not work on Master System or NES | The cartridge does not apply cheats on those systems. |
-| I cannot open the menu during a Sega CD game | The cartridge has no in-game menu for CD. Use the console's Reset with "Reset To Menu" on. |
+| I cannot leave a Sega CD game with the controller | Hold **Down + A + B + C** on controller 1 for almost a second (section 9, Sega CD). The card must have the 1.1.0 menu. In some movies and in MD+ and CD 32X games the shortcut does not respond: use the console's Reset with "Reset To Menu" on. |
+| The Down + A + B + C shortcut does not work on 32X | It does not exist for 32X yet; it is in development. Use the console's Reset with "Reset To Menu" on. |
 | I want to undo a write | The replaced files are in the backups folder (section 8). |
 | Windows blocks the program | That is SmartScreen: "More info" > "Run anyway". Check the file's SHA-256 against the release's `SHA256.txt`. |
 
